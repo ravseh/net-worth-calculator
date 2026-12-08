@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ===== PERSONALISE (1 of 2): link preview. Change the name, text and the folder name (xyz) in the links. ===== -->
+<title>Salary to Net Worth</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A free calculator for your financial freedom. Put in your salary and kharcha and see your real future net worth, no CA needed. Get the age you can say bye-bye to boring work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ravseh.github.io/net-worth-calculator/p/a9j/">
+<meta property="og:title" content="Anuj, crorepati kab banoge?">
+<meta property="og:description" content="A free calculator for your financial freedom. Put in your salary and kharcha and see your real future net worth, no CA needed. Get the age you can say bye-bye to boring work.">
+<meta property="og:image" content="https://ravseh.github.io/net-worth-calculator/p/a9j/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anuj, crorepati kab banoge? A net worth chart showing money put in and investment growth.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anuj, crorepati kab banoge?">
+<meta name="twitter:description" content="A free calculator for your financial freedom. Put in your salary and kharcha and see your real future net worth, no CA needed. Get the age you can say bye-bye to boring work.">
+<meta name="twitter:image" content="https://ravseh.github.io/net-worth-calculator/p/a9j/preview.png">
+<!-- ===== end of link preview ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: exact, calm engineering datasheet for a money decision
+   IDEA: a spec sheet for a career: inputs in, rated output out
+   PICTURE: the live projected net worth, large, over a stacked growth chart
+   COLOUR and TYPE: cobalt strip, white, ink, pale cobalt zones; Space Grotesk + Inter
+   LAYOUT: title strip, inputs column beside result and chart, milestones table, assumptions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#545a6e,#9aa1b8);--zone:light-dark(#eef2ff,#121933);--line:light-dark(#d3daf0,#28315a);--co:#1240e0;--co2:light-dark(#1240e0,#7b96ff);--gr:light-dark(#d9600b,#f0842a);--warn:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}.note{color:var(--mute);font-size:13px}
+button,input,select{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>
+/* ===== PERSONALISE (2 of 2): everything else about this person's page. =====
+   Leave a value as '' (empty) to switch that item off. */
+const CONFIG={
+ slug:'a9j',          // this page's folder name; also keeps this person's typed numbers separate from other pages
+ name:'Anuj',          // shown in the heading: "XYZ, where is your money taking you?"
+ goal:'',             // a goal line under the heading, e.g. 'So, when are we retiring?'
+ note:'',
+ from:'',             // your sign-off under the note, e.g. 'Ravi'
+ theme:'cobalt',      // colour theme: cobalt, emerald, plum or maroon
+ inputs:{             // numbers the page opens with
+  cur:'INR',          // currency the page opens in: INR, USD, GBP or BHD
+  pay:100000,         // monthly earnings
+  cost:70000,         // monthly expenses
+  start:0,            // savings today
+  age:25,             // current age
+  yrs:25              // years to project
+ },
+ showPresets:true,    // show the "Early career / Mid career" buttons
+ show:{table:true,how:true,rates:true} // year-by-year table, "How it works", exchange rates
+};
+const THEMES={
+ cobalt: {co:'#1240e0',co2:'light-dark(#1240e0,#7b96ff)',gr:'light-dark(#d9600b,#f0842a)'},
+ emerald:{co:'#0b7a5a',co2:'light-dark(#0b7a5a,#4fd1a5)',gr:'light-dark(#c2410c,#fb923c)'},
+ plum:   {co:'#6d28d9',co2:'light-dark(#6d28d9,#b49cff)',gr:'light-dark(#c47f00,#fbbf24)'},
+ maroon: {co:'#9f1239',co2:'light-dark(#9f1239,#fb7185)',gr:'light-dark(#0e7490,#22d3ee)',zone:'light-dark(#fff0f3,#1d0f18)',line:'light-dark(#f2c6d0,#4a2234)'}
+};
+{const t=THEMES[CONFIG.theme]||THEMES.cobalt;for(const k in t)document.documentElement.style.setProperty('--'+k,t[k])}
+</script>
+
+<header class="strip"><style>.strip{background:var(--co);color:#fff;padding:20px max(5vw,16px)}.strip h1{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:600;text-wrap:balance}.strip p{margin:6px 0 0;opacity:.88;max-width:70ch}.pn{margin:12px 0 4px;padding:10px 14px;border-left:3px solid #fff;background:rgba(255,255,255,.12);border-radius:0 8px 8px 0;max-width:70ch;font-size:16px}.pn cite{display:block;font-style:normal;opacity:.85;margin-top:4px;font-size:14px}.pn cite:empty{display:none}.strip p.goal{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:600;opacity:1;margin:8px 0 0}</style>
+<div class="wrap"><h1 id="hh">Where is your money taking you?</h1><p class="goal" id="goal" hidden></p><blockquote class="pn" id="pn" hidden><span id="pnt"></span><cite id="pnf"></cite></blockquote><p>Enter your monthly earnings and expenses, from a job or a business, to see projected savings and net worth, year by year.</p></div>
+</header>
+
+<main class="band"><style>
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel h2{font-size:17px;margin:0 0 10px;font-weight:600}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.presets button{min-height:44px;padding:0 12px;font-size:14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.presets button:hover{border-color:var(--co2)}.presets button.on{border-color:var(--co2);box-shadow:inset 0 0 0 1px var(--co2);font-weight:600}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;align-items:center;margin:10px 0}
+.f label{font-size:14px;line-height:1.3}.f label small{display:block;color:var(--mute);font-size:13px}
+.f input,.f select{font-size:16px;min-height:44px;width:100%;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:right;font-variant-numeric:tabular-nums}
+.f select{text-align:left}
+.adv{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}.adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;list-style:none}.adv summary::-webkit-details-marker{display:none}.adv summary::before{content:'▸';color:var(--co2);transition:transform .15s}.adv[open] summary::before{transform:rotate(90deg)}
+.wd{grid-column:1/-1;text-align:right;font-size:13px;color:var(--mute);margin-top:-6px}.wd:empty{display:none}
+.bigrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}.bigrow .conv{margin:0;font-size:clamp(16px,1.8vw,20px);color:var(--mute)}.bigrow .conv:empty{display:none}.bigrow .conv span:last-child{margin-right:0}
+.wbig{font-size:clamp(24px,3.8vw,40px);line-height:1.1;font-weight:600;color:var(--co2);white-space:nowrap}.wbig:empty{display:none}.big.bw{white-space:normal;text-wrap:balance;color:var(--gr);flex-basis:100%}.conv small{color:var(--mute);font-size:13px;margin-left:4px}
+.f input.sl{grid-column:1/-1;min-height:28px;padding:0;border:0;background:none;accent-color:var(--co2);margin:-6px 0 0;cursor:pointer}
+.f input::-webkit-outer-spin-button,.f input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.f input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.res .k{font-size:15px;color:var(--mute)}
+.big{font-size:clamp(40px,6.5vw,68px);line-height:1.02;font-weight:600;color:var(--co2);white-space:nowrap;overflow-wrap:normal}
+.conv{font-size:16px;margin-top:6px;font-variant-numeric:tabular-nums}.conv span{white-space:nowrap;margin-right:14px}
+.real{font-size:15px;color:var(--mute);margin-top:2px}
+.bd{margin:18px 0 6px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:10px;align-items:center;font-size:14px}
+.row .bar{height:12px;background:var(--zone);border-radius:3px;overflow:hidden}.row .bar i{display:block;height:100%}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.row{grid-template-columns:110px minmax(0,1fr);}.row .v{grid-column:1/-1;text-align:left;margin-top:-4px}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.facts div{border-top:2px solid var(--co2);padding-top:6px;font-size:14px}.facts b{display:block;font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+.warn{color:var(--warn);font-size:14px;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:22px 0 6px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<div class="wrap grid">
+ <form class="panel" id="frm" autocomplete="off">
+  <h2>Your earnings</h2>
+  <div class="presets" id="pre">
+   <button type="button" data-p="india">Early career</button>
+   <button type="button" data-p="mid">Mid career</button>
+  </div>
+  <p class="note" style="margin:4px 0 6px">Presets are made-up sample figures, not market salary data.</p>
+  <div class="f"><label for="cur">Currency</label><select id="cur"><option>INR</option><option>USD</option><option>GBP</option><option>BHD</option></select></div>
+  <div class="f"><label for="pay">Monthly earnings<small>what you take home each month, after tax</small></label><input id="pay" type="text" inputmode="decimal"></div>
+  <div class="f"><label for="cost">Monthly expenses<small>everything you spend in a month</small></label><input id="cost" type="text" inputmode="decimal"></div>
+  <div class="f"><label for="start">Savings today<small>net worth you start with</small></label><input id="start" type="text" inputmode="decimal"></div>
+  <div class="f"><label for="age">Current age<small>in years</small></label><input id="age" type="number" min="15" max="80" step="1" inputmode="numeric"></div>
+  <details class="adv"><summary>Advanced options</summary>
+  <p class="note" style="margin:0 0 6px">Defaults: income and expenses grow 7% a year; equity 10% and debt 6% a year, after tax and fees; a 50/50 split throughout (8% a year). The safety buffer is off (₹0); set one to switch new savings to 100% equity once you reach it. The independence target is 25× a year's expenses (the 4% withdrawal rule).</p>
+  <div class="f"><label for="rise">Income growth<small>% per year</small></label><input id="rise" type="number" step="0.1" inputmode="decimal"></div>
+  <div class="f"><label for="infl">Cost inflation<small>% per year, expenses grow by this</small></label><input id="infl" type="number" step="0.1" inputmode="decimal"></div>
+  <div class="f"><label for="eq">Equity return<small>% per year on the equity part</small></label><input id="eq" type="number" step="0.1" inputmode="decimal"></div>
+  <div class="f"><label for="debt">Debt return<small>% per year on the debt part</small></label><input id="debt" type="number" step="0.1" inputmode="decimal"></div>
+  <div class="f"><label for="split">Equity share<small>% of savings in equity, the rest in debt</small></label><input id="split" type="number" min="0" max="100" step="5" inputmode="numeric"></div>
+  <div class="f"><label for="buf">Safety buffer<small>once net worth reaches this, new savings switch mix</small></label><input id="buf" type="text" inputmode="decimal"></div>
+  <div class="f"><label for="above">Equity share above buffer<small>% of new savings into equity after the buffer</small></label><input id="above" type="number" min="0" max="100" step="5" inputmode="numeric"></div>
+  <p class="note" id="blend" style="margin:2px 0 10px"></p>
+  <div class="f"><label for="yrs">Years to project</label><input id="yrs" type="number" min="1" max="50" step="1" inputmode="numeric"></div>
+  </details>
+ </form>
+
+ <div>
+  <section class="res" aria-live="polite">
+   <div class="k" id="rlab">Projected net worth</div>
+   <div class="bigrow"><div class="big num bw" id="rwords">–</div><div class="wbig num" id="rbig"></div><div class="conv" id="rconv"></div></div>
+   <div class="real" id="rreal"></div>
+   <div class="bd" id="rbd"></div>
+   <div class="facts" id="rfacts"></div>
+   <div class="warn" id="rwarn"></div>
+  </section>
+  <div class="legend"><span><i class="sw" style="background:var(--co)"></i>Money you put in</span><span><i class="sw" style="background:var(--gr)"></i>Investment growth</span><span><i class="sw" style="height:0;border-top:3px dashed var(--ink);border-radius:0"></i>Independence target (25× yearly expenses)</span></div>
+  <div class="fig" id="fig"><svg id="ch" role="img" aria-label="Projected net worth by year"></svg><div class="tip" id="tip"></div></div>
+ </div>
+</div>
+</main>
+
+<section class="band" id="sec-table" style="background:var(--zone)"><style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{font-weight:600;font-size:14px;color:var(--mute)}
+h2.s{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px;font-weight:600}
+</style>
+<div class="wrap">
+ <h2 class="s">Year by year</h2>
+ <div class="scroll"><table class="tbl"><thead><tr><th>Year</th><th>Age</th><th>Earnings / yr</th><th>Saved that year</th><th>Net worth</th><th>In today's money</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="sec-info"><style>
+.ass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.ass{grid-template-columns:minmax(0,1fr)}}
+.rlist{margin-top:10px;border-top:1px solid var(--line)}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.rr b{font-weight:600;font-size:15px}.rr .rv{font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rr small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.4}.rr small.own{color:var(--co2)}
+.ass h3{font-family:"Space Grotesk",sans-serif;font-size:19px;margin:0 0 6px;font-weight:600}.ass p,.ass li{max-width:68ch;font-size:15px}
+</style>
+<div class="wrap ass">
+ <div id="sec-how">
+  <h3>How it works</h3>
+  <ul>
+   <li>Each month, what's left of earnings after expenses is added to savings, and savings grow at the monthly equivalent of the return you set.</li>
+   <li>Earnings grow once a year by your income growth rate; expenses rise by inflation.</li>
+   <li>"In today's money" divides by inflation, so you can compare with prices now.</li>
+   <li>The independence target is 25× a year's expenses, a common rule of thumb (it comes from the "4% withdrawal" idea), not a guarantee.</li>
+   <li>Savings are split between equity and debt. Default returns (equity 10%, debt 6%) are deliberately conservative and meant to be after tax and fees.</li>
+   <li>Savings follow the equity/debt split (default 50/50). The safety buffer is off by default; if you set one, new savings go 100% into equity once net worth reaches it, and money already invested keeps its mix.</li>
+   <li>Income and expenses both grow 7% a year by default, so your savings rate stays steady.</li>
+  </ul>
+  <p class="note">This is a simple model, not financial advice. Real returns vary year to year and can be negative; taxes on investments, fees, big purchases and career breaks aren't modelled.</p>
+ </div>
+ <div id="sec-rates">
+  <h3>Exchange rates</h3>
+  <p class="note" style="margin:0 0 4px">Every rate is in Indian rupees. Pick a currency, then type how many rupees one unit is worth.</p>
+  <div class="f"><label for="rc">Currency to set</label><select id="rc"><option value="GBP">British pound (GBP)</option><option value="BHD">Bahraini dinar (BHD)</option><option value="USD">US dollar (USD)</option></select></div>
+  <div class="f"><label for="rv" id="rvl">₹ per £1</label><input id="rv" type="number" min="0" step="any" inputmode="decimal"></div>
+  <div class="rlist" id="rlist"></div>
+  <div class="presets" style="margin-top:10px"><button type="button" id="rreset">Reset to source rates</button></div>
+  <p class="note" id="rnote"></p>
+ </div>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const F=['cur','pay','cost','start','age','rise','infl','eq','debt','split','buf','above','yrs'];
+const PRE={
+ early:{cur:'BHD',pay:700,cost:520,start:500,rise:5,infl:2.5,ret:7,yrs:30},
+ mid:{cur:'INR',pay:200000,cost:140000,start:7200000,age:35,yrs:15},
+ india:{cur:'INR',pay:100000,cost:70000,start:0,age:25,yrs:25}
+};
+const DEF_P={GBP:120.41,BHD:246.62,USD:92.73};
+const SYM={GBP:'£1',BHD:'1 BHD',USD:'$1'};
+const CUR=['USD','BHD','INR','GBP'];
+const others=c=>(c==='GBP'||c==='USD')?['INR']:c==='INR'?['USD']:CUR.filter(x=>x!==c);
+let P={INR:1,...DEF_P};
+let S={};
+const C=typeof CONFIG==='object'?CONFIG:{};
+const KEY='nwp-v3'+(C.slug?'-'+C.slug:''),OLDKEYS=C.slug?[]:['nwp-v2','nwp-v1'];
+if(C.name){$('hh').textContent=C.name+', where is your money taking you?'}
+if(C.goal){$('goal').textContent=C.goal;$('goal').hidden=false}
+if(C.note){$('pnt').textContent=C.note;$('pnf').textContent=C.from?'— '+C.from:'';$('pn').hidden=false}
+if(C.showPresets===false){$('pre').style.display='none';$('pre').nextElementSibling.hidden=true}
+{const sh=C.show||{};if(sh.table===false)$('sec-table').hidden=true;
+ if(sh.how===false)$('sec-how').hidden=true;if(sh.rates===false)$('sec-rates').hidden=true;
+ if(sh.how===false&&sh.rates===false)$('sec-info').hidden=true;
+ else if(sh.how===false||sh.rates===false)document.querySelector('#sec-info .ass').style.gridTemplateColumns='minmax(0,1fr)'}
+
+const fmt=(v,c,compact)=>{
+ try{return new Intl.NumberFormat(c==='INR'?'en-IN':'en-US',{style:'currency',currency:c,maximumFractionDigits:compact?1:0,notation:compact?'compact':'standard'}).format(v)}
+ catch(e){return c+' '+Math.round(v).toLocaleString()}
+};
+const conv=(v,from,to)=>v*P[from]/P[to];
+const pct=v=>(Math.round(v*10)/10).toFixed(1)+'%';
+
+function read(){
+ const p={cur:$('cur').value};
+ for(const k of F.slice(1)){const n=num($(k).value);p[k]=isFinite(n)?n:0}
+ p.yrs=Math.min(50,Math.max(1,Math.round(p.yrs||1)));
+ p.age=Math.min(80,Math.max(15,Math.round(p.age||25)));
+ p.split=Math.min(100,Math.max(0,p.split));p.above=Math.min(100,Math.max(0,p.above));p.buf=Math.max(0,p.buf);
+ p.ret=p.split/100*p.eq+(1-p.split/100)*p.debt;
+ return p;
+}
+const MONEY=['pay','cost','start','buf'];
+const ADV={rise:7,infl:7,eq:10,debt:6,split:50,buf:0,above:100,yrs:25};
+const RANGE={pay:[0,2e6],cost:[0,2e6],start:[0,5e7],buf:[0,5e7],age:[15,80,1],rise:[0,20,0.1],infl:[0,15,0.1],eq:[0,25,0.1],debt:[0,15,0.1],split:[0,100,5],above:[0,100,5],yrs:[1,50,1]};
+const nice=v=>{if(!(v>0))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e};
+function num(s){return parseFloat(String(s).replace(/[^0-9.\-]/g,''))}
+const grp=(v,c)=>isFinite(v)?v.toLocaleString(c==='INR'?'en-IN':'en-US',{maximumFractionDigits:2}):'';
+const SL={};
+function words(v,c){
+ if(!isFinite(v))return '';const neg=v<0;v=Math.abs(v);const out=[];const g=n=>Math.floor(n).toLocaleString(c==='INR'?'en-IN':'en-US');
+ if(c==='INR'){const cr=Math.floor(v/1e7),lk=Math.floor(v%1e7/1e5);if(cr)out.push(g(cr)+(cr===1?' crore':' crores'));if(lk)out.push(lk+(lk===1?' lakh':' lakhs'))}
+ else{const b=Math.floor(v/1e9),m=Math.floor(v%1e9/1e6),t=Math.floor(v%1e6/1e3);if(b)out.push(g(b)+' billion');if(m)out.push(m+' million');if(t)out.push(t+' thousand')}
+ return out.length?(neg?'minus ':'')+out.join(' '):'';
+}
+function syncSl(k){const v=num($(k).value);if(isFinite(v)&&SL[k])SL[k].value=v}
+function ranges(){if(!SL.pay)return;const c=$('cur').value;for(const k of MONEY){const mx=nice(RANGE[k][1]/P[c]);SL[k].min=0;SL[k].max=mx;SL[k].step=nice(mx/400)}for(const k of ['age','rise','infl','eq','debt','split','above','yrs']){const [a,b,s]=RANGE[k];SL[k].min=a;SL[k].max=b;SL[k].step=s}for(const k of F.slice(1))syncSl(k)}
+function regroup(el){
+ const c=$('cur').value,pos=el.selectionStart??el.value.length,before=el.value.slice(0,pos).replace(/[^0-9.]/g,'').length;
+ const raw=el.value.replace(/[^0-9.\-]/g,'');
+ if(raw===''||raw==='-'||raw.endsWith('.'))return;
+ const dec=Math.min(2,raw.includes('.')?raw.split('.')[1].length:0),v=num(raw);if(!isFinite(v))return;
+ const s=v.toLocaleString(c==='INR'?'en-IN':'en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+ el.value=s;let n=0,i=0;while(i<s.length&&n<before){if(/[0-9.]/.test(s[i]))n++;i++}
+ try{el.setSelectionRange(i,i)}catch(e){}
+}
+function fill(p){$('cur').value=p.cur;for(const k of F.slice(1))$(k).value=MONEY.includes(k)?grp(+p[k],p.cur):p[k];ranges()}
+
+function sim(p){
+ const rmE=Math.pow(1+p.eq/100,1/12)-1,rmD=Math.pow(1+p.debt/100,1/12)-1;
+ let E=p.start*p.split/100,D=p.start-E,bal=p.start,pay=p.pay,cost=p.cost,contrib=0,fiYear=null,crossYear=null;
+ const share=()=>{const t=E+D;return t>0?E/t:p.split/100};
+ const rows=[{y:0,bal,principal:p.start,pay:pay*12,saved:0,cost:cost*12,eqs:share()}];
+ for(let y=1;y<=p.yrs;y++){
+  let sv=0;
+  for(let m=0;m<12;m++){
+   E*=1+rmE;D*=1+rmD;const s=pay-cost,t=E+D;
+   if(s>=0){const sh=(p.buf>0&&t>=p.buf?p.above:p.split)/100;E+=s*sh;D+=s*(1-sh)}
+   else if(t>0){E+=s*E/t;D+=s*D/t}else D+=s;
+   bal=E+D;sv+=s;
+  }
+  if(crossYear===null&&p.buf>0&&bal>=p.buf)crossYear=y;
+  contrib+=sv;
+  rows.push({y,bal,principal:p.start+contrib,pay:pay*12,saved:sv,cost:cost*12,eqs:share()});
+  if(fiYear===null&&cost>0&&bal>=25*cost*12)fiYear=y;
+  pay*=1+p.rise/100;cost*=1+p.infl/100;
+ }
+ const es=share();
+ return {rows,contrib,fiYear,crossYear,endShare:es,endRet:es*p.eq+(1-es)*p.debt,startBuf:p.buf>0&&p.start>=p.buf};
+}
+
+function render(){
+ const p=read();
+ try{localStorage.setItem(KEY,JSON.stringify({p,P}))}catch(e){}
+ const r=sim(p),c=p.cur,last=r.rows[r.rows.length-1],fin=last.bal;
+ const real=fin/Math.pow(1+p.infl/100,p.yrs);
+ S={rows:r.rows,cur:c,infl:p.infl};
+ $('rlab').textContent=`Net worth after ${p.yrs} year${p.yrs>1?'s':''}, worth in today's money`;
+ const sec=[c,...others(c)].filter(x=>x!=='INR');
+ $('rbig').textContent=fmt(conv(real,c,'INR'),'INR');
+ {const w=words(conv(real,c,'INR'),'INR');if(w){$('rwords').innerHTML=`<span class="rs">₹ </span>${w}`;const n=$('rbig').textContent;if(n.startsWith('₹'))$('rbig').innerHTML=`<span class="rs2" style="display:inline-block">₹</span>${n.slice(1).trim()}`}else{$('rwords').textContent=$('rbig').textContent;$('rbig').textContent=''}indent()}
+ $('rconv').innerHTML=sec.map(x=>`<span>≈ ${fmt(conv(real,c,x),x)}</span>`).join('');
+ {const ri=conv(fin,c,'INR'),rw=words(ri,'INR');
+ $('rreal').innerHTML=`That's <b style="color:var(--gr);font-weight:600">${rw?'₹ '+rw:fmt(ri,'INR')}</b> after ${p.yrs} year${p.yrs>1?'s':''}, before adjusting for ${p.infl}% inflation`;}
+ {const rd=v=>Math.round(v*10)/10,bw=words(p.buf,c)||fmt(p.buf,c);
+  let t=`Starting mix: ${p.split}% equity at ${p.eq}%, ${100-p.split}% debt at ${p.debt}%, so about ${rd(p.ret)}% a year. `;
+  if(p.buf<=0)t+='No safety buffer set.';
+  else if(r.startBuf)t+=`You already have the ${bw} buffer, so new savings go ${p.above}% into equity from the start. `;
+  else if(r.crossYear)t+=`The ${bw} buffer is reached in year ${r.crossYear}. After that, new savings go ${p.above}% into equity. `;
+  else t+=`The ${bw} buffer isn't reached within ${p.yrs} years, so the mix stays the same. `;
+  if(p.buf>0&&(r.crossYear||r.startBuf))t+=`By year ${p.yrs} the portfolio is ${Math.round(r.endShare*100)}% equity, earning about ${rd(r.endRet)}% a year.`;
+  $('blend').textContent=t;}
+ const growth=fin-p.start-r.contrib;
+ const parts=[['Savings today',p.start,'var(--line)'],['Money you put in',r.contrib,'var(--co)'],['Investment growth',growth,'var(--gr)']];
+ $('rbd').innerHTML=parts.map(([l,v,col])=>{const sh=fin>0?v/fin*100:0;return `<div class="row"><span>${l}</span><span class="bar"><i style="width:${Math.max(0,Math.min(100,sh))}%;background:${col}"></i></span><span class="v">${fmt(v,c)} · ${pct(sh)}</span></div>`}).join('');
+ const sNow=p.pay-p.cost,rate=p.pay>0?sNow/p.pay*100:0;
+ let fiTxt,fiSub='25× yearly expenses';
+ const fy=r.fiYear||sim({...p,yrs:100}).fiYear;
+ if(fy){fiTxt='Age '+(p.age+fy);fiSub=`in year ${fy} · 25× yearly expenses`}
+ else{{fiTxt='Not reached';fiSub='Not within 100 years at these settings'}}
+ $('rfacts').innerHTML=`<div>Saving now<b>${fmt(sNow,c)}/mo</b>${pct(rate)} of earnings</div><div>Independence target hit<b>${fiTxt}</b>${fiSub}</div><div>Monthly expenses in year ${p.yrs}<b>${fmt(last.cost/12,c)}</b>vs ${fmt(p.cost,c)} today, at ${p.infl}% inflation</div>`;
+ $('rwarn').textContent=sNow<0?'Monthly expenses are higher than earnings, so savings shrink each month.':(fin<0?'Net worth ends below zero.':'');
+ const show=new Set([1,5,10,15,20,25,30,35,40,45,50,p.yrs]);
+ $('tb').innerHTML=r.rows.filter(x=>show.has(x.y)&&x.y<=p.yrs).map(x=>`<tr><td>${x.y}</td><td>${p.age+x.y}</td><td>${fmt(x.pay,c)}</td><td>${fmt(x.saved,c)}</td><td>${fmt(x.bal,c)}</td><td>${fmt(x.bal/Math.pow(1+p.infl/100,x.y),c)}</td></tr>`).join('');
+ draw();
+}
+
+function indent(){const s=$('rwords').querySelector('.rs'),t=$('rbig').querySelector('.rs2');if(s&&t)t.style.width=s.getBoundingClientRect().width+'px'}
+new ResizeObserver(indent).observe($('rwords'));document.fonts?.ready.then(indent);
+const s=$('ch'),tip=$('tip'),fig=$('fig');
+let geo=null;
+function draw(){
+ if(!S.rows)return;
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const small=W<520,L=small?8:72,Rp=12,T=14,B=30,rows=S.rows,N=rows.length-1,c=S.cur;
+ const fi=rows.map(r=>25*r.cost);
+ const ymax=Math.max(1,...rows.map(r=>r.bal),...fi)*1.06;
+ const x=i=>L+(W-L-Rp)*i/Math.max(1,N),y=v=>T+(H-T-B)*(1-Math.max(0,v)/ymax);
+ geo={x,y,L,Rp,W,N,T,B,H};
+ let g='';
+ for(let k=0;k<=4;k++){const v=ymax/1.06*k/4,yy=y(v);g+=`<line x1="${L}" x2="${W-Rp}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;if(!small)g+=`<text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(v,c,true)}</text>`}
+ const step=N>30?10:N>12?5:N>6?2:1;
+ for(let i=0;i<=N;i+=step)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${i===0?'Now':'Yr '+i}</text>`;
+ const base=`${x(N)},${y(0)} ${x(0)},${y(0)}`;
+ const tot=rows.map((r,i)=>`${x(i)},${y(r.bal)}`).join(' ');
+ const pr=rows.map((r,i)=>`${x(i)},${y(Math.min(r.principal,r.bal))}`).join(' ');
+ const fl=fi.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+ g+=`<polygon points="${tot} ${base}" fill="var(--gr)"/><polygon points="${pr} ${base}" fill="var(--co)"/>`;
+ g+=`<polyline points="${fl}" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round" opacity=".85"/>`;
+ g+=`<polyline points="${fl}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="9 6" stroke-linejoin="round"/>`;
+ {const ty=y(fi[N]);g+=`<text x="${x(N)-4}" y="${ty<T+18?ty+18:ty-8}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke">Independence target</text>`}
+ g+=`<line id="hx" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1" opacity="0"/>`;
+ s.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+fig.addEventListener('pointermove',e=>{
+ if(!geo||!S.rows)return;
+ const b=s.getBoundingClientRect(),px=e.clientX-b.left;
+ const i=Math.max(0,Math.min(geo.N,Math.round((px-geo.L)/(geo.W-geo.L-geo.Rp)*geo.N)));
+ const r=S.rows[i],c=S.cur,hx=document.getElementById('hx');
+ if(hx){hx.setAttribute('x1',geo.x(i));hx.setAttribute('x2',geo.x(i));hx.setAttribute('opacity','.5')}
+ tip.textContent='';
+ const lines=[i===0?'Now':'Year '+i,'Net worth: '+fmt(r.bal,c),'Put in: '+fmt(r.principal,c),'Growth: '+fmt(r.bal-r.principal,c),'Equity share: '+Math.round((r.eqs??0)*100)+'%','Target: '+fmt(25*r.cost,c)];
+ lines.forEach((t,k)=>{const d=document.createElement('div');d.textContent=t;if(!k)d.style.fontWeight='600';tip.appendChild(d)});
+ tip.style.display='block';
+ const tw=tip.offsetWidth,lx=geo.x(i)+12+tw>b.width?geo.x(i)-tw-12:geo.x(i)+12;
+ tip.style.left=Math.max(0,lx)+'px';tip.style.top='10px';
+});
+fig.addEventListener('pointerleave',()=>{tip.style.display='none';const hx=document.getElementById('hx');if(hx)hx.setAttribute('opacity','0')});
+
+function setRates(){
+ const k=$('rc').value;
+ $('rvl').textContent='₹ per '+SYM[k];
+ if(document.activeElement!==$('rv'))$('rv').value=P[k];
+ const src={GBP:'Source: ECB reference rate, 7 Dec 2026',USD:'Source: ECB reference rate, 7 Dec 2026',BHD:'Source: Central Bank of Bahrain peg (0.376 per USD) with the ECB dollar rate'};
+ const NM={GBP:'British pound',BHD:'Bahraini dinar',USD:'US dollar'};
+ $('rlist').innerHTML=['GBP','BHD','USD'].map(x=>{const own=P[x]!==DEF_P[x];return `<div class="rr"><b>${SYM[x]} · ${NM[x]}</b><span class="rv">₹${P[x].toLocaleString('en-IN',{maximumFractionDigits:4})}</span><small class="${own?'own':''}">${own?'Your rate (source rate is ₹'+DEF_P[x]+')':src[x]}</small></div>`}).join('');
+ $('rnote').textContent='Defaults come from the European Central Bank euro reference rates for 7 Dec 2026, converted to rupees, and the Central Bank of Bahrain dinar peg. Every conversion on the page uses the rupee rates above.';
+}
+
+for(const k of F.slice(1)){
+ const el=$(k),r=document.createElement('input');r.type='range';r.className='sl';
+ r.setAttribute('aria-label',(el.labels[0]?.firstChild?.textContent||k).trim());
+ el.parentElement.appendChild(r);SL[k]=r;
+ r.addEventListener('input',()=>{const v=+r.value;el.value=MONEY.includes(k)?grp(v,$('cur').value):v});
+ el.addEventListener('input',()=>{if(MONEY.includes(k))regroup(el);syncSl(k)});
+}
+$('cur').addEventListener('input',()=>{const c=$('cur').value;for(const k of MONEY)$(k).value=grp(num($(k).value),c);ranges()});
+let saved=null;
+let savedP=null;
+try{saved=JSON.parse(localStorage.getItem(KEY)||'null');savedP=saved&&saved.P;for(const o of OLDKEYS){if(!saved)saved=JSON.parse(localStorage.getItem(o)||'null')}}catch(e){}
+if(savedP){for(const x of ['GBP','BHD','USD'])if(savedP[x]>0)P[x]=savedP[x]}
+const OC=(C.inputs&&C.inputs.cur)||'INR';
+{const start=C.inputs?{...PRE.india,...C.inputs,cur:OC}:PRE.india;
+ const p0={...(saved&&saved.p?saved.p:start)};
+ if(!(saved&&saved.p)&&(!C.inputs||['pay','cost','start'].every(k=>+start[k]===PRE.india[k])))document.querySelector('#pre [data-p=india]')?.classList.add('on');
+ Object.assign(p0,ADV);if(C.inputs&&C.inputs.yrs)p0.yrs=C.inputs.yrs;if(!(p0.age>0))p0.age=25;
+ if(p0.cur!==OC&&P[p0.cur]&&P[OC]){for(const k of ['pay','cost','start'])p0[k]=Math.round(conv(+p0[k]||0,p0.cur,OC));p0.cur=OC}
+ fill(p0);}
+setRates();
+
+$('frm').addEventListener('input',render);
+$('frm').addEventListener('input',e=>{if(['pay','cost','start','cur'].includes(e.target.id)||e.target.closest('.f')?.querySelector('#pay,#cost,#start'))for(const b of $('pre').querySelectorAll('button'))b.classList.remove('on')});
+$('frm').addEventListener('submit',e=>e.preventDefault());
+$('pre').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.p;if(k){for(const b of $('pre').querySelectorAll('button'))b.classList.toggle('on',b.dataset.p===k);const q=read(),a={};for(const j in ADV)a[j]=q[j];fill({...a,...PRE[k]});render()}});
+$('rc').addEventListener('change',()=>{$('rv').value=P[$('rc').value];setRates()});
+$('rv').addEventListener('input',()=>{const v=parseFloat($('rv').value);P[$('rc').value]=v>0?v:DEF_P[$('rc').value];setRates();ranges();render()});
+$('rv').addEventListener('blur',setRates);
+$('rreset').addEventListener('click',()=>{P={INR:1,...DEF_P};$('rv').value=P[$('rc').value];setRates();ranges();render()});
+render();
+}
+</script>
+</body>
+</html>
