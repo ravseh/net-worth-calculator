@@ -603,10 +603,9 @@ addEventListener('nw:render',({detail:d})=>{
 </script>
 <script>window.DEMO_MODE='A'</script>
 <style>
-.livebar{position:fixed;left:10px;right:10px;bottom:10px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),bottom .18s ease;z-index:45;display:none;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#16123a;color:#fff;border:2px solid #16123a;box-shadow:4px 4px 0 var(--mari);cursor:pointer;transform:translateY(140%);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.livebar.show{transform:none}
+.livebar{position:sticky;bottom:12px;margin:18px -6px 0;z-index:45;display:none;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#16123a;color:#fff;border:2px solid #16123a;box-shadow:4px 4px 0 var(--mari);cursor:pointer}
 .livebar .lb1{flex:1;min-width:0}
-.livebar small{display:block;font:800 12.5px/1.25 Figtree;color:var(--mari);white-space:normal}
+.livebar small{display:block;font:800 12px/1.25 Figtree;color:var(--mari);white-space:normal}
 .livebar b{display:block;font:800 19px/1.15 "Bricolage Grotesque";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .livebar .lb2{text-align:right;font:600 12px/1.2 Figtree;color:#cfcbe6}.livebar .lb2 b{font-size:17px;color:#fff}
 .livebar .go{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mari);color:#16123a;font:900 18px/1 Figtree;flex:none}
@@ -636,16 +635,8 @@ if(MODE==='B'){
 if(MODE==='A'||MODE==='C'){
  const bar=document.createElement('div');bar.className='livebar';bar.setAttribute('role','button');bar.tabIndex=0;
  bar.innerHTML='<div class="lb1"><small id="lbl">Your net worth</small><b id="lbv">–</b></div><div class="lb2">Free at<b id="lbf">–</b></div><span class="go" aria-hidden="true">↓</span>';
- document.body.appendChild(bar);bar.addEventListener('click',goRes);
- // never cover the "See my net worth" button: when it reaches the bar's zone, the bar rides just above it
- const sb=document.querySelector('.seebtn');
- const place=()=>{if(!sb||!phone())return;const r=sb.getBoundingClientRect(),z=innerHeight-bar.offsetHeight-20;
-  bar.style.bottom=(r.bottom>z&&r.top<innerHeight)?Math.min(innerHeight-bar.offsetHeight-10,innerHeight-r.top+12)+'px':''};
- addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
- let formIn=false,resIn=false;const upd=()=>bar.classList.toggle('show',formIn&&!resIn);
- new IntersectionObserver(([e])=>{formIn=e.isIntersecting;upd()}).observe(frm);
- new IntersectionObserver(([e])=>{resIn=e.intersectionRatio>.25;upd()},{threshold:[0,.25,.5]}).observe(res);
- addEventListener('nw:render',({detail:d})=>{const w=$('rwords').textContent.trim(),old=$('lbv').textContent;$('lbv').textContent=w;$('lbf').textContent=d.fiAge?'age '+d.fiAge:'—';$('lbl').textContent=`After ${d.yrs} years · in today's money`;
+ frm.appendChild(bar);bar.addEventListener('click',goRes);
+ addEventListener('nw:render',({detail:d})=>{const w=$('rwords').textContent.trim(),old=$('lbv').textContent;$('lbv').textContent=w;$('lbf').textContent=d.fiAge?'age '+d.fiAge:'—';$('lbl').textContent=`After ${d.yrs} years · today's money`;
   if(old!==w){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump')}});
 }
 })();
