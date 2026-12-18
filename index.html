@@ -346,9 +346,9 @@ var sent={};function t(n,d,rep){var k=n+'|'+(d||'');if(!rep&&sent[k])return;sent
    <div class="stamp" id="stamp" aria-hidden="true"></div>
    <div class="k" id="rlab">Projected net worth</div>
    <div class="bigrow" id="bigrow"><div class="big num bw" id="rwords">–</div><div class="wbig num" id="rbig"></div><div class="conv" id="rconv"></div></div>
+   <div class="real" id="rreal"></div>
    <div class="facts" id="rfacts"></div>
    <details class="more"><summary>Show the breakdown</summary>
-    <div class="real" id="rreal"></div>
     <div class="bd" id="rbd"></div>
     <p class="mexp" id="mexp"></p>
    </details>
@@ -585,7 +585,7 @@ addEventListener('nw:render',({detail:d})=>{
 const MODE=window.DEMO_MODE; // 'A' bar + button, 'B' button only, 'C' bar only
 const phone=()=>matchMedia('(max-width:760px)').matches;
 const $=id=>document.getElementById(id),res=document.querySelector('.res'),frm=$('frm'),chart=document.querySelector('.chartcard');
-const goRes=()=>res.scrollIntoView({behavior:'smooth',block:'start'});
+const goRes=()=>{const y=()=>res.getBoundingClientRect().top+scrollY-14;scrollTo({top:y(),behavior:'smooth'});setTimeout(()=>{if(Math.abs(res.getBoundingClientRect().top-14)>4)scrollTo({top:y(),behavior:'smooth'})},700)};
 if(MODE==='B'){
  const b=document.createElement('button');b.type='button';b.className='btn seebtn';b.innerHTML='See my net worth <span aria-hidden="true">↓</span>';
  frm.appendChild(b);b.addEventListener('click',()=>{if(MODE==='B'){res.classList.remove('stale');chart.classList.remove('stale')}goRes()});
@@ -599,7 +599,7 @@ if(MODE==='A'||MODE==='C'){
  const bar=document.createElement('div');bar.className='livebar';bar.setAttribute('role','button');bar.tabIndex=0;
  bar.innerHTML='<div class="lb1"><small id="lbl">Your net worth</small><b id="lbv">–</b></div><div class="lb2">Free at<b id="lbf">–</b></div>'+(MODE==='A'?'<span class="btn seebtn lbgo">See my net worth <span aria-hidden="true">↓</span></span>':'<span class="go" aria-hidden="true">↓</span>');
  frm.appendChild(bar);bar.addEventListener('click',goRes);
- addEventListener('nw:render',({detail:d})=>{const w=$('rwords').textContent.trim(),old=$('lbv').textContent;$('lbv').textContent=w;$('lbf').textContent=d.fiAge?'age '+d.fiAge:'—';$('lbl').textContent=`After ${d.yrs} years · today's money`;
+ addEventListener('nw:render',({detail:d})=>{const w=d.finWords.startsWith('₹')?d.finWords:'₹ '+d.finWords,old=$('lbv').textContent;$('lbv').textContent=w;$('lbf').textContent=d.fiAge?'age '+d.fiAge:'—';$('lbl').textContent=`Your net worth after ${d.yrs} years`;
   if(old!==w){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump')}});
 }
 })();
@@ -692,7 +692,7 @@ function render(){
  const r=sim(p),c=p.cur,last=r.rows[r.rows.length-1],fin=last.bal;
  const real=fin/Math.pow(1+p.infl/100,p.yrs);
  S={rows:r.rows,cur:c,infl:p.infl};
- $('rlab').textContent=`Net worth after ${p.yrs} year${p.yrs>1?'s':''}, worth in today's money`;
+ $('rlab').textContent=`Net worth after ${p.yrs} year${p.yrs>1?'s':''}, in today's money`;
  const sec=[c,...others(c)].filter(x=>x!=='INR');
  $('rbig').textContent=fmt(conv(real,c,'INR'),'INR');
  {const w=words(conv(real,c,'INR'),'INR');if(w){$('rwords').innerHTML=`<span class="rs">₹ </span>${w}`;const n=$('rbig').textContent;if(n.startsWith('₹'))$('rbig').innerHTML=`<span class="rs2" style="display:inline-block">₹</span>${n.slice(1).trim()}`}else{$('rwords').textContent=$('rbig').textContent;$('rbig').textContent=''}indent()}
@@ -720,7 +720,7 @@ function render(){
  const show=new Set([1,5,10,15,20,25,30,35,40,45,50,p.yrs]);
  $('tb').innerHTML=r.rows.filter(x=>show.has(x.y)&&x.y<=p.yrs).map(x=>`<tr><td>${x.y}</td><td>${p.age+x.y}</td><td>${fmt(x.pay,c)}</td><td>${fmt(x.saved,c)}</td><td>${fmt(x.bal,c)}</td><td>${fmt(x.bal/Math.pow(1+p.infl/100,x.y),c)}</td></tr>`).join('');
  draw();
- window.dispatchEvent(new CustomEvent('nw:render',{detail:{realINR:conv(real,c,'INR'),bal:fin,target:25*last.cost,yrs:p.yrs,fiAge:fy?p.age+fy:null}}));
+ window.dispatchEvent(new CustomEvent('nw:render',{detail:{realINR:conv(real,c,'INR'),finINR:conv(fin,c,'INR'),finWords:words(conv(fin,c,'INR'),'INR')||fmt(conv(fin,c,'INR'),'INR'),bal:fin,target:25*last.cost,yrs:p.yrs,fiAge:fy?p.age+fy:null}}));
 }
 
 function indent(){const s=$('rwords').querySelector('.rs'),t=$('rbig').querySelector('.rs2');if(s&&t)t.style.width=s.getBoundingClientRect().width+'px'}
