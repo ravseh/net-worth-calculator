@@ -566,7 +566,8 @@ addEventListener('nw:render',({detail:d})=>{
 <script>window.DEMO_MODE='A'</script>
 <style>
 .livebar{position:sticky;bottom:12px;margin:18px -6px 0;z-index:45;display:none;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#16123a;color:#fff;border:2px solid #16123a;box-shadow:4px 4px 0 var(--mari);cursor:pointer}
-.livebar .lb1{flex:1;min-width:0}
+.livebar{flex-wrap:wrap}.livebar .lb1{flex:1;min-width:0}
+.livebar .lbgo{flex-basis:100%;width:100%;margin:10px 0 2px;min-height:48px;justify-content:center;font-size:16.5px;box-shadow:3px 3px 0 #000;border-color:#000}.livebar .lbgo::after{display:none}
 .livebar small{display:block;font:800 12px/1.25 Figtree;color:var(--mari);white-space:normal}
 .livebar b{display:block;font:800 19px/1.15 "Bricolage Grotesque";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .livebar .lb2{text-align:right;font:600 12px/1.2 Figtree;color:#cfcbe6}.livebar .lb2 b{font-size:17px;color:#fff}
@@ -585,7 +586,7 @@ const MODE=window.DEMO_MODE; // 'A' bar + button, 'B' button only, 'C' bar only
 const phone=()=>matchMedia('(max-width:760px)').matches;
 const $=id=>document.getElementById(id),res=document.querySelector('.res'),frm=$('frm'),chart=document.querySelector('.chartcard');
 const goRes=()=>res.scrollIntoView({behavior:'smooth',block:'start'});
-if(MODE==='A'||MODE==='B'){
+if(MODE==='B'){
  const b=document.createElement('button');b.type='button';b.className='btn seebtn';b.innerHTML='See my net worth <span aria-hidden="true">↓</span>';
  frm.appendChild(b);b.addEventListener('click',()=>{if(MODE==='B'){res.classList.remove('stale');chart.classList.remove('stale')}goRes()});
 }
@@ -596,7 +597,7 @@ if(MODE==='B'){
 }
 if(MODE==='A'||MODE==='C'){
  const bar=document.createElement('div');bar.className='livebar';bar.setAttribute('role','button');bar.tabIndex=0;
- bar.innerHTML='<div class="lb1"><small id="lbl">Your net worth</small><b id="lbv">–</b></div><div class="lb2">Free at<b id="lbf">–</b></div><span class="go" aria-hidden="true">↓</span>';
+ bar.innerHTML='<div class="lb1"><small id="lbl">Your net worth</small><b id="lbv">–</b></div><div class="lb2">Free at<b id="lbf">–</b></div>'+(MODE==='A'?'<span class="btn seebtn lbgo">See my net worth <span aria-hidden="true">↓</span></span>':'<span class="go" aria-hidden="true">↓</span>');
  frm.appendChild(bar);bar.addEventListener('click',goRes);
  addEventListener('nw:render',({detail:d})=>{const w=$('rwords').textContent.trim(),old=$('lbv').textContent;$('lbv').textContent=w;$('lbf').textContent=d.fiAge?'age '+d.fiAge:'—';$('lbl').textContent=`After ${d.yrs} years · today's money`;
   if(old!==w){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump')}});
