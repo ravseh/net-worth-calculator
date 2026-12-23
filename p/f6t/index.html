@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- ===== SECURITY (added by tools/security.py; rerun it to change) ===== -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.replace(location.href)}catch(e){}}</script>
+<!-- ===== end of security ===== -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ===== PERSONALISE (1 of 2): link preview. Change the name, text and the folder name (xyz) in the links. ===== -->
+<title>من الراتب إلى الثروة</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="حاسبة مجانية لحريتك المالية. حطي راتبك ومصاريفك بالدينار وشوفي ثروتك الحقيقية في المستقبل، بدون محاسب. واعرفي في أي عمر تقدرين تقولين باي باي للدوام.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ravseh.github.io/net-worth-calculator/p/f6t/">
+<meta property="og:title" content="Fatema, متى بتصيرين مليارديرة؟">
+<meta property="og:description" content="حاسبة مجانية لحريتك المالية. حطي راتبك ومصاريفك بالدينار وشوفي ثروتك الحقيقية في المستقبل، بدون محاسب. واعرفي في أي عمر تقدرين تقولين باي باي للدوام.">
+<meta property="og:image" content="https://ravseh.github.io/net-worth-calculator/p/f6t/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fatema, متى بتصيرين مليارديرة؟ رسم يوضح الفلوس اللي حطيتيها وأرباح الاستثمار.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fatema, متى بتصيرين مليارديرة؟">
+<meta name="twitter:description" content="حاسبة مجانية لحريتك المالية. حطي راتبك ومصاريفك بالدينار وشوفي ثروتك الحقيقية في المستقبل، بدون محاسب. واعرفي في أي عمر تقدرين تقولين باي باي للدوام.">
+<meta name="twitter:image" content="https://ravseh.github.io/net-worth-calculator/p/f6t/preview.png">
+<!-- ===== end of link preview ===== -->
+<script>try{const t=localStorage.getItem('nwp-theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('nwp-lang-f6t')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
+<link rel="preload" href="../../fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>
+/* VOICE: a loud, cheeky bazaar money diary. Truck-art colour, hard ink edges, lots of motion.
+   PALETTE: cream paper, deep ink, cobalt + dark orange (chart colours, fixed), marigold, hot pink, mint, lime.
+   TYPE: Bricolage Grotesque (display, numbers) + Figtree (text). Real weights loaded, no faux bold. */
+:root{color-scheme:light dark;
+ --paper:light-dark(#fff1d6,#100e26);--card:light-dark(#ffffff,#1b1940);--ink:light-dark(#16123a,#f6eedf);--mute:light-dark(#57516e,#aaa4c4);
+ --zone:light-dark(#ffe6bd,#17153a);--line:light-dark(#efd3a3,#332f63);
+ --co:#1240e0;--co2:light-dark(#1240e0,#8aa2ff);--gr:light-dark(#d9600b,#f0842a);--warn:light-dark(#b42318,#ff8a80);
+ --mari:#ffc21a;--rani:#f2467f;--mint:#16a67f;--hero:light-dark(#1f2a6b,#0a0d26);--hero2:light-dark(#26337d,#10153a);
+ --edge:light-dark(#16123a,#000);--shc:light-dark(#16123a,#ffc21a);--shadow:6px 6px 0 var(--shc);--r:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-synthesis:none;font-optical-sizing:auto}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg font-family='Arial' font-weight='900' font-size='26' fill='%2316123a'%3E%3Ctext x='10' y='34' transform='rotate(-12 20 30)'%3EBD%3C/text%3E%3Ctext x='70' y='50' transform='rotate(10 78 45)'%3E%24%3C/text%3E%3Ctext x='30' y='100' transform='rotate(8 38 95)'%3E%C2%A3%3C/text%3E%3Ctext x='88' y='108' transform='rotate(-8 95 100)'%3EBD%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0/120px 120px}
+:root[data-theme=dark] body::before{filter:invert(1)}
+h1,h2,h3,.num,.disp{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif}
+b,strong{font-weight:700}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.scroll{overflow-x:auto}.note{color:var(--mute);font-size:13.5px}
+button,input,select{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--rani);outline-offset:2px}
+::selection{background:var(--mari);color:#16123a}
+.reveal{opacity:0;transform:translateY(60px) rotate(-1.5deg) scale(.96);transition:opacity .6s ease,transform .9s cubic-bezier(.3,1.5,.5,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rain{display:none}.reveal{transform:none}}
+/* scroll progress: a coin rolls along the top as you scroll */
+.prog{position:fixed;top:0;left:0;right:0;height:7px;z-index:40;pointer-events:none}
+.prog i{position:absolute;left:0;top:0;height:7px;width:var(--sp,0%);background:repeating-linear-gradient(90deg,var(--rani) 0 18px,var(--mari) 18px 36px)}
+.prog b{position:absolute;top:-1px;left:calc(var(--sp,0%) - 12px);width:24px;height:24px;border-radius:50%;background:var(--mari);border:2px solid #16123a;display:grid;place-items:center;font:900 13px/1 Figtree;color:#16123a;transform:rotate(calc(var(--spn,0) * 1080deg))}
+</style>
+<!-- ===== ANALYTICS: visit counter (added by tools/analytics.py; rerun it to change) ===== -->
+<script>(function(){var ga='G-HNQRSHT7VE',CV=2;var LIVE=location.hostname==='ravseh.github.io'||/[?&]analytics-preview/.test(location.search);var PV=location.hostname!=='ravseh.github.io';var PRIV=(/\/p\/[^\/]+/.test(location.pathname)?'../../':'')+'privacy.html';var CSS='#nwc{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:Canvas;color:CanvasText;border:2px solid currentColor;border-radius:14px;box-shadow:4px 4px 0 var(--co,#1240e0);padding:14px 16px;font:15px/1.45 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;animation:nwcin .35s ease-out}#nwc p{margin:0;flex:1 1 260px}#nwc button{font:600 15px system-ui,sans-serif;border-radius:10px;padding:8px 16px;cursor:pointer;border:2px solid var(--co,#1240e0)}#nwc .y{background:var(--co,#1240e0);color:#fff}#nwc .n{background:transparent;color:inherit}@keyframes nwcin{from{transform:translateY(20px);opacity:0}}@media (prefers-reduced-motion:reduce){#nwc{animation:none}}.nwcs{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;opacity:.8}#nwc a{color:inherit;font-weight:600}';
+var gaOn=false;function loadGA(){if(gaOn||PV)return;gaOn=true;var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+ga;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config',ga,{allow_google_signals:false,allow_ad_personalization_signals:false})}
+var CK='nwp-consent',YEAR=365*864e5;function getC(){try{var o=JSON.parse(localStorage.getItem(CK)||'null');if(o&&o.v===CV&&Date.now()-o.d<YEAR)return o.c}catch(e){}return null}function setC(v){try{localStorage.setItem(CK,JSON.stringify({c:v,v:CV,d:Date.now()}))}catch(e){}}function dropGA(){var h=location.hostname,ds=['',';domain='+h,';domain=.'+h];document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n))ds.forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d})})}function banner(){if(document.getElementById('nwc'))return;var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);var b=document.createElement('div');b.id='nwc';b.setAttribute('role','dialog');b.setAttribute('aria-label','Cookie consent');b.innerHTML='<p><span>Can we use Google Analytics to count visits and which buttons are used? It sets cookies and sends this to Google. The numbers you type are never sent.</span> <a href="'+PRIV+'">Privacy</a></p><button type="button" class="n">No thanks</button><button type="button" class="y">Accept</button>';b.querySelector('.y').onclick=function(){var was=getC();setC('yes');b.remove();if(was!=='yes')loadGA()};b.querySelector('.n').onclick=function(){var was=getC();setC('no');dropGA();b.remove();if(was==='yes'||gaOn)location.reload()};document.body.appendChild(b)}function settingsLink(){var a=document.createElement('button');a.type='button';a.className='nwcs';a.textContent='Cookie settings';a.onclick=function(){banner()};var l=document.createElement('a');l.className='nwcs';l.href=PRIV;l.textContent='Privacy';var f=document.querySelector('footer');if(!f){f=document.createElement('p');f.style.cssText='text-align:center;font-size:13px;margin:16px';document.body.appendChild(f)}f.appendChild(document.createTextNode(' '));f.appendChild(l);f.appendChild(document.createTextNode(' · '));f.appendChild(a)}var go=function(){var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);settingsLink();if(LIVE&&!getC())banner()};if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();if(!LIVE)return;if(getC()==='yes')loadGA();else if(getC()!=='no')dropGA();
+var sent={};function t(n,d,rep){var k=n+'|'+(d||'');if(!rep&&sent[k])return;sent[k]=1;try{if(window.gtag&&gaOn)gtag('event',n,d?{detail:String(d)}:{})}catch(e){}}function on(ev,fn){document.addEventListener(ev,function(e){try{fn(e)}catch(x){}},true)}on('click',function(e){var el=e.target.closest&&e.target.closest('button,a,summary');if(!el)return;if(el.dataset.p)return t('preset',el.dataset.p,1);if(el.id==='theme')return setTimeout(function(){t('theme',document.documentElement.dataset.theme||'toggle',1)},0);if(el.id==='rreset')return t('rates_reset');if(el.id==='forget')return t('forget_numbers');if(el.tagName==='A'){var h=el.getAttribute('href')||'';if(h.charAt(0)==='#')return t('nav',h.slice(1));if(el.hostname&&el.hostname!==location.hostname)return t('outbound',el.hostname)}});on('change',function(e){var el=e.target;if(!el||!el.id)return;if(el.tagName==='SELECT')return t(el.id==='cur'?'currency':'select_'+el.id,el.value,1);if(el.tagName==='INPUT')t('edit',el.id)});on('toggle',function(e){if(e.target.tagName==='DETAILS'&&e.target.open)t('advanced_open')});on('pointermove',function(e){if(e.target.closest&&e.target.closest('#ch'))t('chart_hover')});on('copy',function(){t('copy')});var marks=[25,50,75,100];addEventListener('scroll',function(){var d=document.documentElement,p=(scrollY+innerHeight)/d.scrollHeight*100;marks.forEach(function(m){if(p>=m-1)t('scroll_depth',m+'%')})},{passive:true});addEventListener('DOMContentLoaded',function(){if(!window.IntersectionObserver)return;var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){t('seen',x.target.id);io.unobserve(x.target)}})},{threshold:.4});['ch','yby','sec-table','sec-how','sec-rates'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})});var t0=Date.now();document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='hidden')return;var s=(Date.now()-t0)/1000;t('time',s<10?'under 10s':s<30?'10-30s':s<60?'30-60s':s<180?'1-3 min':s<600?'3-10 min':'10+ min')});
+})();</script>
+<!-- ===== end of analytics ===== -->
+</head>
+<body>
+<script>
+/* ===== PERSONALISE (2 of 2): everything else about this person's page. =====
+   Leave a value as '' (empty) to switch that item off. */
+const CONFIG={
+ slug:'f6t',          // this page's folder name; also keeps this person's typed numbers separate from other pages
+ name:"Fatema",          // shown in the heading: "XYZ, where is your money taking you?"
+ goal:'',             // a goal line under the heading, e.g. 'So, when are we retiring?'
+ note:'',
+ from:'',             // your sign-off under the note, e.g. 'Ravi'
+ theme:'cobalt',      // colour theme: cobalt, emerald, plum or maroon
+ inputs:{             // numbers the page opens with
+  cur:'BHD',          // currency the page opens in: INR, USD, GBP or BHD
+  pay:800,            // monthly earnings
+  cost:550,           // monthly expenses
+  start:0,            // savings today
+  age:25,             // current age
+  yrs:25              // years to project
+ },
+ showPresets:true,    // show the "Early career / Mid career" buttons
+ show:{table:true,how:true,rates:true} // year-by-year table, "How it works", exchange rates
+};
+const THEMES={
+ cobalt: {co:'#1240e0',co2:'light-dark(#1240e0,#7b96ff)',gr:'light-dark(#d9600b,#f0842a)'},
+ emerald:{co:'#0b7a5a',co2:'light-dark(#0b7a5a,#4fd1a5)',gr:'light-dark(#c2410c,#fb923c)'},
+ plum:   {co:'#6d28d9',co2:'light-dark(#6d28d9,#b49cff)',gr:'light-dark(#c47f00,#fbbf24)'},
+ maroon: {co:'#9f1239',co2:'light-dark(#9f1239,#fb7185)',gr:'light-dark(#0e7490,#22d3ee)',zone:'light-dark(#fff0f3,#1d0f18)',line:'light-dark(#f2c6d0,#4a2234)'}
+};
+{const t=THEMES[CONFIG.theme]||THEMES.cobalt;for(const k in t)document.documentElement.style.setProperty('--'+k,t[k])}
+</script>
+<script>{const h={emerald:['#0d4a3a','#125846','#05140f','#0a2019'],plum:['#3b1f6e','#46277f','#120a22','#1a1030'],maroon:['#5b1530','#6a1c3a','#1a0a12','#24101a']}[CONFIG.theme];
+if(h){const r=document.documentElement.style;r.setProperty('--hero',`light-dark(${h[0]},${h[2]})`);r.setProperty('--hero2',`light-dark(${h[1]},${h[3]})`)}}</script>
+<script>
+/* Arabic (Bahraini) phrases by default; the English button swaps them. */
+window.NWT={
+ ar:{q:'متى بتصيرين مليارديرة؟',tag:'حبّة فوق حبّة تصير كُبّة',out:'المصاريف تطلع',s1:'<span style="font-size:13px">مليونيرة</span>',s3:'<span style="font-size:13px">مليارديرة</span>',s2:'دينار',btn:'English',lbl:'Show the Arabic phrases in English'},
+ en:{q:'When will you be a billionaire?',tag:'Little by little, it adds up',out:'Expenses out',s1:'Million-<br>aire',s3:'Billion-<br>aire',s2:'Dinars',btn:'عربي',lbl:'Show the phrases in Arabic'}};
+try{window.NWL=localStorage.getItem('nwp-lang-f6t')==='en'?'en':'ar'}catch(e){window.NWL='ar'}
+window.nwt=k=>{const v=NWT[NWL][k];return NWL==='ar'?`<span class="ar" lang="ar" dir="rtl">${v}</span>`:v};
+window.nwApplyLang=()=>{
+ for(const el of document.querySelectorAll('[data-t]'))el.innerHTML=nwt(el.dataset.t)+(el.dataset.dot?'.':'');
+ const b=document.getElementById('lang');if(b){b.innerHTML=NWL==='ar'?NWT.ar.btn:`<span class="ar" lang="ar">${NWT.en.btn}</span>`;b.setAttribute('aria-label',NWT[NWL].lbl)}
+ window.nwTicker&&nwTicker();window.nwRender&&nwRender();};
+</script>
+<style>.ar{font-family:"Cairo",system-ui,sans-serif!important;font-weight:800;letter-spacing:0!important;text-transform:none!important}
+.tgl.lang{width:auto;min-width:52px;padding:0 18px;border-radius:999px;font:800 16px/1 Figtree}.tgl.lang:hover{transform:scale(1.06)}
+.tgl.lang .ar{font-size:18px}@media(max-width:760px){.tgl.lang{height:46px;padding:0 14px;font-size:15px}}
+.prog b{font-size:9px!important;letter-spacing:-.3px}
+.stamp .ar{font-size:17px;line-height:1.1}@media(max-width:600px){#rwords{padding-right:74px}}</style>
+<script>
+/* whole page in Arabic by default; the English button switches everything. */
+(()=>{
+const D={"Start calculating": "ابدئي الحساب", "See year by year": "شوفي سنة بسنة", "Shake me!": "هزّيني!", "Type what you earn and spend each month. See what you'll be worth, and when you can stop working.": "اكتبي كم تكسبين وكم تصرفين كل شهر، وشوفي كم بتكون ثروتك، ومتى تقدرين توقفين الشغل.", "Your earnings": "دخلك", "Early career": "بداية المشوار", "Mid career": "نص المشوار", "Sample figures to start you off.": "أرقام تجريبية عشان تبدئين.", "Currency": "العملة", "Monthly earnings": "الدخل الشهري", "What you take home each month, after GOSI": "اللي يوصلك كل شهر بعد خصم التأمينات", "Monthly expenses": "المصاريف الشهرية", "Everything you spend in a month": "كل اللي تصرفينه في الشهر", "Savings today": "مدخراتك اليوم", "Net worth you start with": "الثروة اللي تبدئين فيها", "Current age": "عمرك الحين", "In years": "بالسنوات", "Advanced options": "خيارات متقدمة", "Sensible defaults are filled in. Change them only if you want to.": "عبّينا لك قيم معقولة. غيّريها بس إذا تبين.", "Defaults: income and expenses grow 3% a year; equity 8% and debt 4% a year, after fees; a 50/50 split throughout (6% a year). The safety buffer is off (BD 0); set one to switch new savings to 100% equity once you reach it. The independence target is 25× a year's expenses (the 4% withdrawal rule).": "القيم الافتراضية: الدخل والمصاريف يزيدون 3% في السنة؛ الأسهم 8% والسندات 4% في السنة بعد الرسوم؛ توزيع 50/50 طول الوقت (6% في السنة). مبلغ الأمان مقفل (د.ب 0)؛ إذا حطيتيه، المدخرات الجديدة تروح 100% للأسهم لما توصلين له. هدف الاستقلال المالي هو 25 ضعف مصاريف السنة (قاعدة السحب 4%).", "Income growth": "زيادة الدخل", "% per year": "% في السنة", "Cost inflation": "غلاء المعيشة", "% per year, expenses grow by this": "% في السنة، المصاريف تزيد بهالنسبة", "Equity return": "عائد الأسهم", "% per year on the equity part": "% في السنة على جزء الأسهم", "Debt return": "عائد السندات", "% per year on the debt part": "% في السنة على جزء السندات", "Equity share": "نسبة الأسهم", "% of savings in equity, the rest in debt": "% من المدخرات في الأسهم، والباقي في السندات", "Safety buffer": "مبلغ الأمان", "Once net worth reaches this, new savings switch mix": "لما توصل ثروتك لهالمبلغ، يتغير توزيع المدخرات الجديدة", "Equity share above buffer": "نسبة الأسهم بعد مبلغ الأمان", "% of new savings into equity after the buffer": "% من المدخرات الجديدة تروح للأسهم بعد مبلغ الأمان", "Years to project": "عدد السنوات", "Projected net worth": "ثروتك المتوقعة", "Show the breakdown": "شوفي التفاصيل", "Watch it grow": "شوفيها تكبر", "Money you put in": "الفلوس اللي حطيتيها", "Investment growth": "أرباح الاستثمار", "Independence target (25× yearly expenses)": "هدف الاستقلال المالي (25 ضعف مصاريف السنة)", "Year by": "سنة", "year": "بسنة", "Year": "السنة", "Age": "العمر", "Earnings / yr": "الدخل بالسنة", "Saved that year": "المدخر في السنة", "Net worth": "الثروة", "In today's money": "بقيمة فلوس اليوم", "How it works": "كيف تشتغل", "Whatever is left after your expenses each month gets invested.": "اللي يتبقى بعد مصاريفك كل شهر ينحط في الاستثمار.", "It grows every year, and so do your salary and your costs.": "ويكبر كل سنة، وراتبك ومصاريفك بعد يزيدون.", "You're \"free\" when your savings reach 25 years of expenses.": "تصيرين \"حرة\" لما توصل مدخراتك لمصاريف 25 سنة.", "Read the details": "اقرئي التفاصيل", "Each month, what's left of earnings after expenses is added to savings, and savings grow at the monthly equivalent of the return you set.": "كل شهر، اللي يتبقى من دخلك بعد المصاريف ينضاف للمدخرات، والمدخرات تكبر بالعائد الشهري المقابل للعائد اللي حددتيه.", "Earnings grow once a year by your income growth rate; expenses rise by inflation.": "الدخل يزيد مرة في السنة بنسبة زيادة الدخل، والمصاريف تزيد مع غلاء المعيشة.", "\"In today's money\" divides by inflation, so you can compare with prices now.": "\"بقيمة فلوس اليوم\" يعني نشيل أثر التضخم، عشان تقارنين مع أسعار الحين.", "The independence target is 25× a year's expenses, a common rule of thumb (it comes from the \"4% withdrawal\" idea), not a guarantee.": "هدف الاستقلال المالي هو 25 ضعف مصاريف السنة، قاعدة معروفة (من فكرة \"السحب 4%\")، مو ضمان.", "Savings are split between equity and debt. Default returns (equity 8%, debt 4%) are deliberately conservative and meant to be after fees.": "المدخرات تنقسم بين أسهم وسندات. العوائد الافتراضية (أسهم 8%، سندات 4%) محافظة عن قصد، وهي بعد الرسوم.", "Savings follow the equity/debt split (default 50/50). The safety buffer is off by default; if you set one, new savings go 100% into equity once net worth reaches it, and money already invested keeps its mix.": "المدخرات تمشي على توزيع الأسهم والسندات (الافتراضي 50/50). مبلغ الأمان مقفل في البداية؛ إذا حطيتيه، المدخرات الجديدة تروح 100% للأسهم لما توصل ثروتك له، والفلوس المستثمرة من قبل تظل على توزيعها.", "Income and expenses both grow 3% a year by default, so your savings rate stays steady.": "الدخل والمصاريف يزيدون 3% في السنة بشكل افتراضي، فنسبة توفيرك تظل ثابتة.", "The independence target uses the 4% withdrawal rule. Default returns: equity 8%, debt 4%, after fees, split 50/50 (6% a year).": "هدف الاستقلال يعتمد على قاعدة السحب 4%. العوائد الافتراضية: أسهم 8%، سندات 4%، بعد الرسوم، بتوزيع 50/50 (6% في السنة).", "A simple model, not financial advice. Real returns go up and down.": "نموذج بسيط، مو نصيحة مالية. العوائد الحقيقية تطلع وتنزل.", "Using another currency?": "تستخدمين عملة ثانية؟", "Tap to see or change exchange rates": "اضغطي عشان تشوفين أو تغيّرين أسعار الصرف", "Every rate is in Bahraini dinars. Pick a currency, then type how many dinars one unit is worth (for rupees, per ₹100).": "كل الأسعار بالدينار البحريني. اختاري العملة، واكتبي كم دينار تسوى الوحدة منها (للروبية، لكل 100 روبية).", "Currency to set": "العملة", "US dollar (USD)": "الدولار الأمريكي (USD)", "British pound (GBP)": "الجنيه الإسترليني (GBP)", "Indian rupee (INR)": "الروبية الهندية (INR)", "Reset to source rates": "رجّعي أسعار المصدر", "Back to top": "فوق", "Your numbers stay in your browser. This is a simple model, not financial advice.": "أرقامك تظل في متصفحك. هذا نموذج بسيط، مو نصيحة مالية.", "See my net worth": "شوفي ثروتي", "Your net worth": "ثروتك", "Free at": "حرة في عمر", "Can we count visits with Google Analytics? It uses cookies. The numbers you type never leave your device.": "نقدر نحسب الزيارات بـ Google Analytics؟ يستخدم الكوكيز. الأرقام اللي تكتبينها ما تطلع من جهازك أبد.", "No thanks": "لا شكراً", "Accept": "موافق", "Cookie settings": "إعدادات الكوكيز", "Your numbers stay in your browser. This page never asks for logins, bank details or money. This is a simple model, not financial advice.": "أرقامك تظل في متصفحك. هالصفحة ما تطلب منك أبد تسجيل دخول ولا بيانات بنك ولا فلوس. هذا نموذج بسيط، مو نصيحة مالية.", "An estimate, not financial advice. Exchange rates as of 7 Dec 2026.": "تقدير بس، مو نصيحة مالية. أسعار الصرف حسب 7 ديسمبر 2026.", "Forget my numbers": "امسحي أرقامي", "Clears what this page saved on this device.": "يمسح اللي حفظته هالصفحة على جهازك.", "Your numbers were cleared from this device.": "انمسحت أرقامك من هالجهاز.", "Can we use Google Analytics to count visits and which buttons are used? It sets cookies and sends this to Google. The numbers you type are never sent.": "نقدر نستخدم Google Analytics عشان نحسب الزيارات والأزرار اللي تنضغط؟ يحط كوكيز ويرسل هالمعلومات لـ Google. الأرقام اللي تكتبينها ما تنرسل أبد.", "Privacy": "الخصوصية"},DA={"Switch light or dark theme": "غيّري بين الوضع الفاتح والداكن", "Money plant. Click to shake money out of it.": "شجرة الفلوس. اضغطي عليها عشان تطيح منها فلوس.", "Projected net worth by year": "الثروة المتوقعة كل سنة", "Back to the top of the page": "ارجعي لفوق الصفحة", "What does this mean?": "شنو معنى هذا؟"};
+window.TR=(en,ar)=>NWL==='ar'?ar:en;
+window.CS=()=>NWL==='ar'?'د.ب':'BD';
+const O=new WeakMap(),norm=v=>v.replace(/\s+/g,' ').trim();
+window.nwTx=root=>{if(!root||root.nodeType!==1)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest('script,style,[data-t],#lang'))continue;
+  let o=O.get(n);const v=n.nodeValue;
+  if(!o||(v!==o.en&&v!==o.ar)){const k=norm(v);if(!D[k]){O.delete(n);continue}o={en:v,ar:v.match(/^\s*/)[0]+D[k]+v.match(/\s*$/)[0]};O.set(n,o)}
+  const want=NWL==='ar'?o.ar:o.en;if(n.nodeValue!==want)n.nodeValue=want}
+ for(const el of [root,...root.querySelectorAll('[aria-label]')]){if(!el.hasAttribute||!el.hasAttribute('aria-label')||el.id==='lang')continue;
+  const en=el.dataset.enl||el.getAttribute('aria-label');if(!DA[en])continue;el.dataset.enl=en;el.setAttribute('aria-label',NWL==='ar'?DA[en]:en)}};
+new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes)if(nd.nodeType===1&&!nd.closest('#ch'))nwTx(nd)}).observe(document.documentElement,{childList:true,subtree:true});
+window.nwApplyLang=()=>{const ar=NWL==='ar',r=document.documentElement;r.lang=ar?'ar':'en';r.dir=ar?'rtl':'ltr';
+ document.title=ar?'من الراتب إلى الثروة':'Salary to Net Worth';
+ for(const el of document.querySelectorAll('[data-t]'))el.innerHTML=nwt(el.dataset.t)+(el.dataset.dot?'.':'');
+ const b=document.getElementById('lang');if(b){b.innerHTML=ar?'English':'<span class="ar" lang="ar">عربي</span>';b.setAttribute('aria-label',ar?'Switch the page to English':'حوّلي الصفحة للعربي')}
+ const h=document.getElementById('hh');if(h)h.textContent=ar?'فاطمة، وين بتوديك فلوسك؟':(CONFIG.name+', where is your money taking you?');
+ nwTx(document.body);window.nwTicker&&nwTicker();window.nwTicker2&&nwTicker2();window.nwRates&&nwRates();window.nwRender&&nwRender()};
+})();
+</script>
+<style>
+:root[lang=ar] body *:not(text){font-family:"Cairo",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+:root[lang=ar] h1,:root[lang=ar] h2{line-height:1.25!important}
+[dir=rtl] input,[dir=rtl] select,[dir=rtl] .sl,[dir=rtl] #fig,[dir=rtl] .ticker,[dir=rtl] #parade,[dir=rtl] .prog{direction:ltr}
+[dir=rtl] .ticker span{direction:rtl;unicode-bidi:isolate}
+[dir=rtl] .stamp{right:auto;left:16px}
+[dir=rtl] .sun{right:auto;left:-6vw}[dir=rtl] .qi{margin-left:0;margin-right:6px}
+@media(max-width:600px){[dir=rtl] .stamp{right:auto!important;left:10px!important}[dir=rtl] .res .k{padding-right:0;padding-left:84px}[dir=rtl] #rwords{padding-right:0;padding-left:74px}}
+</style>
+<div class="prog" aria-hidden="true"><i></i><b>BD</b></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="n-inr" viewBox="0 0 160 80"><rect x="2" y="2" width="156" height="76" rx="8" fill="#f9a3c3" stroke="#16123a" stroke-width="3"/><rect x="10" y="10" width="140" height="60" rx="4" fill="none" stroke="#16123a" stroke-width="1.6" stroke-dasharray="5 3" opacity=".55"/><path d="M10 52 q20 -14 40 0 t40 0 t40 0 t20 -6" fill="none" stroke="#e0397a" stroke-width="2.5" opacity=".7"/><circle cx="104" cy="40" r="22" fill="#fff" fill-opacity=".55" stroke="#16123a" stroke-width="2.5"/><text x="104" y="51" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#16123a">₹</text><text x="16" y="32" font-family="Arial" font-weight="900" font-size="17" fill="#16123a">500</text><rect x="140" y="12" width="8" height="56" fill="#ffc21a" stroke="#16123a" stroke-width="1.5"/></symbol>
+  <symbol id="n-usd" viewBox="0 0 160 80"><rect x="2" y="2" width="156" height="76" rx="8" fill="#8fe0a0" stroke="#16123a" stroke-width="3"/><rect x="10" y="10" width="140" height="60" rx="4" fill="none" stroke="#16123a" stroke-width="1.6" opacity=".55"/><ellipse cx="80" cy="40" rx="24" ry="26" fill="#fff" fill-opacity=".55" stroke="#16123a" stroke-width="2.5"/><text x="80" y="51" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#16123a">$</text><text x="16" y="30" font-family="Arial" font-weight="900" font-size="17" fill="#16123a">100</text><text x="144" y="66" text-anchor="end" font-family="Arial" font-weight="900" font-size="17" fill="#16123a">100</text><circle cx="132" cy="24" r="6" fill="#16a67f" stroke="#16123a" stroke-width="1.5"/></symbol>
+  <symbol id="n-gbp" viewBox="0 0 160 80"><rect x="2" y="2" width="156" height="76" rx="8" fill="#ffd66b" stroke="#16123a" stroke-width="3"/><rect x="10" y="10" width="140" height="60" rx="4" fill="none" stroke="#16123a" stroke-width="1.6" stroke-dasharray="2 3" opacity=".6"/><circle cx="54" cy="40" r="22" fill="#fff" fill-opacity=".55" stroke="#16123a" stroke-width="2.5"/><text x="54" y="51" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#16123a">£</text><text x="144" y="32" text-anchor="end" font-family="Arial" font-weight="900" font-size="17" fill="#16123a">20</text><path d="M96 58 h44 M96 50 h30" stroke="#16123a" stroke-width="3" stroke-linecap="round" opacity=".5"/></symbol>
+  <symbol id="c-inr" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#ffc21a" stroke="#16123a" stroke-width="3.5"/><circle cx="30" cy="30" r="19" fill="none" stroke="#16123a" stroke-width="2" opacity=".35"/><text x="30" y="40" text-anchor="middle" font-family="Arial" font-weight="900" font-size="27" fill="#16123a">₹</text></symbol>
+  <symbol id="c-bhd" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#ffc21a" stroke="#16123a" stroke-width="3.5"/><circle cx="30" cy="30" r="19" fill="none" stroke="#16123a" stroke-width="2" opacity=".35"/><text x="30" y="40" text-anchor="middle" font-family="Arial" font-weight="900" font-size="21" fill="#16123a">BD</text></symbol>
+  <symbol id="c-usd" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#e6e9f2" stroke="#16123a" stroke-width="3.5"/><circle cx="30" cy="30" r="19" fill="none" stroke="#16123a" stroke-width="2" opacity=".35"/><text x="30" y="40" text-anchor="middle" font-family="Arial" font-weight="900" font-size="27" fill="#16123a">$</text></symbol>
+  <symbol id="c-gbp" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#ff9f43" stroke="#16123a" stroke-width="3.5"/><circle cx="30" cy="30" r="19" fill="none" stroke="#16123a" stroke-width="2" opacity=".35"/><text x="30" y="40" text-anchor="middle" font-family="Arial" font-weight="900" font-size="27" fill="#16123a">£</text></symbol>
+  <symbol id="n-bhd" viewBox="0 0 160 80"><rect x="2" y="2" width="156" height="76" rx="8" fill="#fff1d6" stroke="#16123a" stroke-width="3"/><rect x="10" y="10" width="140" height="60" rx="4" fill="none" stroke="#16123a" stroke-width="1.6" opacity=".55"/><path d="M60 64 l10 -30 l10 14 l10 -22 l10 38z" fill="#16a67f" stroke="#16123a" stroke-width="2" stroke-linejoin="round"/><text x="16" y="32" font-family="Arial" font-weight="900" font-size="17" fill="#16123a">BD</text><text x="144" y="66" text-anchor="end" font-family="Arial" font-weight="900" font-size="17" fill="#16123a">10</text></symbol>
+ </defs>
+</svg>
+
+<header class="hero" id="top"><style>
+.hero{position:relative;background:var(--hero);color:#fff;padding:22px max(5vw,16px) 64px;isolation:isolate;overflow:clip}
+.hero::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:18px;background:radial-gradient(circle at 18px 18px,var(--paper) 17.5px,transparent 18.5px) 0 0/36px 18px repeat-x;z-index:3}
+.hero .bg{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.hero .bg>i{position:absolute;display:block}
+.rays{width:1700px;height:1700px;right:-560px;top:-560px;border-radius:50%;background:repeating-conic-gradient(var(--hero2) 0 7.5deg,transparent 7.5deg 15deg);animation:spin 70s linear infinite}
+.hero{transition:background-color .6s}
+.sun{width:min(44vw,540px);aspect-ratio:1;border-radius:50%;background:var(--mari);right:-6vw;top:-14%;box-shadow:0 0 0 22px rgba(255,194,26,.22);transition:background .8s,box-shadow .8s,transform 1s cubic-bezier(.3,1.4,.5,1)}
+.sun::after{content:'';position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .8s;background:radial-gradient(circle at 30% 35%,#d9d2ba 0 7%,transparent 7.5%),radial-gradient(circle at 58% 62%,#d9d2ba 0 10%,transparent 10.5%),radial-gradient(circle at 70% 28%,#d9d2ba 0 5%,transparent 5.5%),radial-gradient(circle at 40% 75%,#d9d2ba 0 4%,transparent 4.5%)}
+.stars{inset:0;opacity:0;transition:opacity .8s;background:radial-gradient(#fff 1.2px,transparent 1.8px) 0 0/97px 89px,radial-gradient(#ffe9a8 1.6px,transparent 2.2px) 40px 30px/151px 137px,radial-gradient(#fff 1px,transparent 1.6px) 70px 60px/61px 73px;animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{filter:brightness(.6)}to{filter:brightness(1.4)}}
+:root[data-theme=dark] .sun{background:#f6efd8;box-shadow:0 0 60px 20px rgba(246,239,216,.25),0 0 0 22px rgba(246,239,216,.08);transform:rotate(-20deg) scale(.82)}
+:root[data-theme=dark] .sun::after,:root[data-theme=dark] .stars{opacity:1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sun{background:#f6efd8;box-shadow:0 0 60px 20px rgba(246,239,216,.25),0 0 0 22px rgba(246,239,216,.08);transform:rotate(-20deg) scale(.82)}:root:not([data-theme=light]) .sun::after,:root:not([data-theme=light]) .stars{opacity:1}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.dots{inset:0;background:radial-gradient(rgba(255,255,255,.18) 1.4px,transparent 1.6px) 0 0/22px 22px;-webkit-mask:linear-gradient(90deg,#000,transparent 55%);mask:linear-gradient(90deg,#000,transparent 55%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rain{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.rain svg{position:absolute;top:-120px;left:var(--x);width:var(--w,86px);height:calc(var(--w,86px)/2);animation:fall var(--d,11s) linear var(--dl,0s) infinite;opacity:var(--o,1);filter:drop-shadow(3px 4px 0 rgba(10,8,40,.35))}
+.rain svg.c{height:var(--w,40px)}
+@keyframes fall{0%{transform:translate(0,0) rotate(0) rotateX(0)}25%{transform:translate(30px,25vh) rotate(60deg) rotateX(160deg)}50%{transform:translate(-20px,50vh) rotate(150deg) rotateX(20deg)}75%{transform:translate(25px,75vh) rotate(240deg) rotateX(200deg)}100%{transform:translate(0,calc(100vh + 200px)) rotate(360deg) rotateX(360deg)}}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:clamp(20px,4vw,48px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mari);color:#16123a;border:2px solid #16123a;box-shadow:3px 3px 0 #16123a;font-size:20px;animation:flip 4s ease-in-out infinite}
+@keyframes flip{0%,70%{transform:rotateY(0)}85%{transform:rotateY(180deg) scale(1.15)}100%{transform:rotateY(360deg)}}
+.tgl{width:52px;height:52px;border-radius:50%;border:2px solid #16123a;background:#fff;color:#16123a;box-shadow:3px 3px 0 #16123a;cursor:pointer;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .15s}
+.tgl:hover{transform:rotate(-25deg) scale(1.1)}.tgl:active{transform:translate(3px,3px);box-shadow:0 0 0 #16123a}
+.tgl svg{width:24px;height:24px}.tgl .m{display:none}:root[data-theme=dark] .tgl .s{display:none}:root[data-theme=dark] .tgl .m{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tgl .s{display:none}:root:not([data-theme=light]) .tgl .m{display:block}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.plantbox{max-width:300px;margin:0 auto}}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--rani);color:#fff;font:800 15px/1 Figtree;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;border-radius:99px;border:2px solid #16123a;box-shadow:3px 3px 0 #16123a;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg) scale(1.04)}}
+.chip b{width:9px;height:9px;border-radius:50%;background:var(--mari);box-shadow:0 0 0 0 var(--mari);animation:ping 1.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
+.hero h1{margin:20px 0 0;font-size:clamp(34px,6.2vw,80px);line-height:.95;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.hero h1 .w{display:inline-block;animation:drop .8s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*.09s + .1s)}
+@keyframes drop{from{transform:translateY(-110%) rotate(-12deg);opacity:0}}
+.hero h1 em{font-style:normal;position:relative;color:#fff;white-space:nowrap}
+.hero h1 em .w{animation:drop .8s cubic-bezier(.3,1.6,.5,1) both,jiggle 3s ease-in-out 1.6s infinite;animation-delay:calc(var(--i)*.09s + .1s),1.6s}
+@keyframes jiggle{0%,80%,100%{transform:none}85%{transform:rotate(-4deg) scale(1.06)}90%{transform:rotate(3deg) scale(1.06)}95%{transform:rotate(-2deg)}}
+.hero h1 em svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em;overflow:visible}
+.hero h1 em path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s 1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .lede{margin:30px 0 0;font-size:clamp(17px,1.6vw,20px);max-width:52ch;font-weight:500;color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:99px;border:2px solid #16123a;background:var(--mari);color:#16123a;font:800 16px Figtree;text-decoration:none;box-shadow:4px 4px 0 #16123a;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .15s}
+.btn::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.btn.ghost::after{animation-delay:1.6s}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn:hover{transform:translate(-2px,-3px) rotate(-2deg);box-shadow:7px 7px 0 #16123a}.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #16123a}
+.btn.ghost{background:#fff}@media(max-width:760px){.btn.ghost{display:none}}
+@media(max-width:760px){.hero .top{position:absolute;top:16px;right:16px;margin:0}.hero{padding-top:30px}
+ .hgrid>div:first-child{text-align:center}.chip{font-size:17.5px;padding:13px 22px;gap:10px;margin-top:42px}.tgl{width:46px;height:46px}.chip b{width:11px;height:11px}
+ .hero h1{margin-top:22px}.hero .lede{margin-left:auto;margin-right:auto}.cta{justify-content:center}}
+.btn svg{animation:nudge 1.4s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(4px)}}
+.plantbox{position:relative}
+.plant{width:100%;height:auto;display:block;overflow:visible;cursor:pointer;touch-action:manipulation}
+.plant:hover .sway{animation-duration:.6s}.plant:focus:not(:focus-visible){outline:none}
+.plant .sway{transform-origin:200px 300px;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.plant .coin{animation:bob 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.plant .coin:nth-of-type(2n){animation-delay:-.7s}.plant .coin:nth-of-type(3n){animation-delay:-1.3s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(14deg)}}
+.plant .fan{transform-box:fill-box;transform-origin:50% 100%;animation:fan 2.6s ease-in-out infinite}
+@keyframes fan{50%{transform:rotate(var(--fr,6deg)) translateY(-4px)}}
+.plant .orbit{transform-origin:200px 190px;animation:spin 9s linear infinite}
+.plant .orbit use{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite reverse}
+.plant.shake{animation:shake .5s}
+@keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.tap{position:absolute;left:4%;top:6%;background:#fff;color:#16123a;border:2px solid #16123a;border-radius:14px;padding:6px 12px;font:800 14px Figtree;box-shadow:3px 3px 0 #16123a;animation:bounce 1.2s ease-in-out infinite;pointer-events:none}
+.tap::after{content:'';position:absolute;right:16px;bottom:-9px;width:14px;height:14px;background:#fff;border:solid #16123a;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes bounce{50%{transform:translateY(-8px) rotate(-3deg)}}
+.burst{position:fixed;z-index:60;pointer-events:none;width:44px;height:44px;left:0;top:0}
+.burst.n{width:96px;height:48px}
+</style>
+<div class="bg" aria-hidden="true"><i class="stars"></i><i class="rays"></i><i class="sun"></i><i class="dots"></i></div>
+<div class="rain" aria-hidden="true">
+ <svg style="--x:4%;--d:13s;--dl:-2s;--o:.55;--w:70px"><use href="#n-usd"/></svg>
+ <svg class="c" style="--x:16%;--d:9s;--dl:-6s;--o:.6;--w:34px"><use href="#c-gbp"/></svg>
+ <svg style="--x:30%;--d:15s;--dl:-9s;--o:.5;--w:76px"><use href="#n-gbp"/></svg>
+ <svg class="c" style="--x:44%;--d:10s;--dl:-1s;--o:.6;--w:30px"><use href="#c-usd"/></svg>
+ <svg style="--x:52%;--d:12s;--dl:-4s;--w:92px"><use href="#n-bhd"/></svg>
+ <svg class="c" style="--x:63%;--d:8s;--dl:-3s;--w:42px"><use href="#c-bhd"/></svg>
+ <svg style="--x:72%;--d:14s;--dl:-8s;--w:100px"><use href="#n-usd"/></svg>
+ <svg class="c" style="--x:82%;--d:9.5s;--dl:-7s;--w:38px"><use href="#c-gbp"/></svg>
+ <svg style="--x:90%;--d:11s;--dl:-1.5s;--w:90px"><use href="#n-gbp"/></svg>
+ <svg style="--x:22%;--d:16s;--dl:-12s;--o:.45;--w:64px"><use href="#n-bhd"/></svg>
+</div>
+<div class="wrap">
+ <div class="top">
+  <button class="tgl lang" id="lang" type="button"></button>
+  <button class="tgl" id="theme" type="button" aria-label="Switch light or dark theme">
+   <svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+   <svg class="m" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+  </button>
+ </div>
+ <div class="hgrid">
+  <div>
+   <span class="chip"><b></b><span data-t="q"></span></span>
+   <h1 id="hh"><span class="w" style="--i:0">Where</span> <span class="w" style="--i:1">is</span> <span class="w" style="--i:2">your</span> <em><span class="w" style="--i:3">money</span></em> <span class="w" style="--i:4">taking</span> <span class="w" style="--i:5">you?</span></h1><p class="goal" id="goal" hidden></p><blockquote class="pn" id="pn" hidden><span id="pnt"></span><cite id="pnf"></cite></blockquote><style>.hero .goal{margin:14px 0 0;font:700 clamp(18px,2vw,22px)/1.3 Figtree;color:var(--mari)}
+.pn{margin:18px 0 0;padding:12px 16px;border-left:4px solid var(--mari);background:rgba(255,255,255,.1);border-radius:0 12px 12px 0;max-width:60ch;font-size:16px;font-weight:500;text-align:left}
+.pn cite{display:block;font-style:normal;opacity:.85;margin-top:6px;font-size:14px;font-weight:700;color:var(--mari)}.pn cite:empty{display:none}
+@media(max-width:760px){.pn{margin-left:auto;margin-right:auto}}</style>
+
+   <p class="lede">Type what you earn and spend each month. See what you'll be worth, and when you can stop working.</p>
+   <div class="cta"><a class="btn" href="#calc">Start calculating <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a><a class="btn ghost" href="#yby">See year by year</a></div>
+  </div>
+  <div class="plantbox">
+  <span class="tap" aria-hidden="true">Shake me!</span>
+  <svg class="plant" id="plant" viewBox="0 0 400 430" role="button" tabindex="0" aria-label="Money plant. Click to shake money out of it.">
+   <g class="orbit"><use href="#c-usd" x="40" y="70" width="46" height="46"/><use href="#c-gbp" x="320" y="230" width="42" height="42"/><use href="#c-bhd" x="60" y="300" width="38" height="38"/></g>
+   <g class="sway">
+    <path d="M200 305 C 196 250, 210 200, 196 120" fill="none" stroke="#16123a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M200 255 C 160 240, 130 215, 118 180" fill="none" stroke="#16123a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M202 205 C 240 190, 268 165, 282 128" fill="none" stroke="#16123a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M198 255 C 170 260 140 250 120 228 C 150 215 182 225 198 255Z" fill="#16a67f" stroke="#16123a" stroke-width="3.5"/>
+    <path d="M203 230 C 235 240 262 232 282 210 C 255 195 222 202 203 230Z" fill="#16a67f" stroke="#16123a" stroke-width="3.5"/>
+    <path d="M199 160 C 170 150 152 128 150 102 C 178 108 196 130 199 160Z" fill="#16a67f" stroke="#16123a" stroke-width="3.5"/>
+    <path d="M199 135 C 215 110 238 98 262 98 C 254 124 230 138 199 135Z" fill="#16a67f" stroke="#16123a" stroke-width="3.5"/>
+    <use class="coin" href="#c-gbp" x="92" y="146" width="52" height="52"/>
+    <use class="coin" href="#c-usd" x="254" y="90" width="60" height="60"/>
+    <use class="coin" href="#c-bhd" x="162" y="52" width="70" height="70"/>
+   </g>
+   <g transform="rotate(-24 160 300)"><use class="fan" href="#n-usd" x="112" y="262" width="96" height="48" style="--fr:-8deg"/></g>
+   <g transform="rotate(22 240 300)"><use class="fan" href="#n-gbp" x="192" y="262" width="96" height="48" style="--fr:8deg;animation-delay:-.9s"/></g>
+   <g transform="rotate(-4 200 290)"><use class="fan" href="#n-bhd" x="150" y="252" width="100" height="50" style="animation-delay:-1.8s"/></g>
+   <path d="M120 300 H280 L262 400 H138Z" fill="#d9600b" stroke="#16123a" stroke-width="4" stroke-linejoin="round"/>
+   <rect x="110" y="290" width="180" height="30" rx="6" fill="#f2467f" stroke="#16123a" stroke-width="4"/>
+   <path d="M150 350 l12 -12 l12 12 l12 -12 l12 12 l12 -12 l12 12 l12 -12 l12 12" fill="none" stroke="#ffc21a" stroke-width="4" stroke-linejoin="round"/>
+   <ellipse cx="200" cy="412" rx="96" ry="9" fill="#16123a" opacity=".3"/>
+  </svg>
+  </div>
+ </div>
+</div>
+</header>
+
+<div class="ticker" aria-hidden="true"><style>
+.ticker{position:relative;height:160px;overflow:hidden;margin-top:-4px}
+.ticker>div{position:absolute;left:-5vw;width:110vw;top:22px;overflow:hidden;border-block:3px solid #16123a}
+.ticker>.a{background:var(--rani);color:#fff;transform:rotate(-2.4deg);z-index:2;top:74px}
+.ticker>.b{background:var(--mari);color:#16123a;transform:rotate(2deg)}
+.ticker .tr{display:flex;width:max-content;animation:tick0 28s linear infinite}
+.ticker>.b .tr{animation-direction:reverse;animation-duration:34s}
+.ticker span{display:inline-flex;align-items:center;gap:14px;font:800 clamp(17px,1.9vw,24px)/1 "Bricolage Grotesque";text-transform:uppercase;letter-spacing:.03em;padding:12px 18px;white-space:nowrap}
+.ticker span svg{width:58px;height:29px}.ticker span svg.c{width:30px;height:30px;animation:spin 3s linear infinite}
+@keyframes tick0{to{transform:translateX(-50%)}}
+</style>
+<div class="b"><div class="tr"></div></div><div class="a"><div class="tr"></div></div></div>
+
+<main class="band" id="calc"><style>
+.grid{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:32px;align-items:start}
+@media(min-width:901px){.grid>.panel{position:sticky;top:20px}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-top:12px solid var(--mari)!important;border:2px solid var(--edge);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);position:relative}
+.panel h2{font-size:24px;margin:0 0 12px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.panel h2 .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;animation:wob 2.4s ease-in-out infinite;background:var(--rani);color:#fff;font-size:16px;border:2px solid var(--edge)}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.presets button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px 0 10px;font-size:15px;font-weight:700;border-radius:12px;border:2px solid var(--edge);background:var(--paper);cursor:pointer;box-shadow:3px 3px 0 var(--edge);transition:transform .15s,box-shadow .15s,background .2s}
+.presets button svg{width:26px;height:26px;flex:none}
+.presets button:hover{transform:translate(-1px,-2px) rotate(-1deg);box-shadow:4px 5px 0 var(--edge)}
+.presets button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--edge)}
+.presets button.on{background:var(--mari);color:#16123a}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 138px;gap:8px 10px;align-items:center;margin:14px 0}
+.f label{font-size:15px;line-height:1.3;font-weight:700}.f label small{display:block;color:var(--mute);font-size:13px;font-weight:500}
+.f input,.f select{font-size:17px;font-weight:700;min-height:46px;width:100%;padding:0 12px;border:2px solid var(--edge);border-radius:10px;background:var(--paper);text-align:right;font-variant-numeric:tabular-nums;transition:box-shadow .15s,transform .15s}
+.f input:focus,.f select:focus{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--mari) 60%,transparent);transform:translateY(-1px)}
+.f select{text-align:left;padding-right:34px;appearance:none;-webkit-appearance:none;cursor:pointer;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e0397a' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center}
+.adv{margin-top:14px;border-top:2px dashed var(--line);padding-top:4px}.adv summary{cursor:pointer;min-height:46px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;list-style:none}.adv summary::-webkit-details-marker{display:none}
+.adv summary::before{content:'+';display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--hero);color:#fff;font-size:18px;transition:transform .25s}.adv[open] summary::before{transform:rotate(45deg)}
+.adv[open]>*:not(summary){animation:drop .35s ease}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.wd{grid-column:1/-1;text-align:right;font-size:13px;color:var(--mute);margin-top:-6px}.wd:empty{display:none}
+/* sliders */
+.f input.sl{grid-column:1/-1;-webkit-appearance:none;appearance:none;min-height:26px;padding:0;border:0;background:none;margin:-2px 0 0;cursor:pointer;box-shadow:none;transform:none}
+.f input.sl::-webkit-slider-runnable-track{height:10px;border-radius:99px;border:2px solid var(--edge);background:linear-gradient(90deg,var(--co) var(--p,50%),var(--zone) var(--p,50%))}
+.f input.sl::-moz-range-track{height:6px;border-radius:99px;border:2px solid var(--edge);background:var(--zone)}
+.f input.sl::-moz-range-progress{height:6px;border-radius:99px;background:var(--co)}
+.f input.sl::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--mari) radial-gradient(circle,transparent 4px,var(--edge) 4.5px,var(--edge) 5.5px,transparent 6px);border:2px solid var(--edge);transition:transform .15s}
+.f input.sl::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--mari);border:2px solid var(--edge)}
+.f input.sl:hover::-webkit-slider-thumb{transform:scale(1.18)}.f input.sl:active::-webkit-slider-thumb{transform:scale(1.3) rotate(20deg)}
+.f input::-webkit-outer-spin-button,.f input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.f input[type=number]{-moz-appearance:textfield;appearance:textfield}
+
+/* results */
+.res{background:var(--card);border-top:12px solid var(--mari)!important;border:2px solid var(--edge);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(18px,2.6vw,30px);position:relative;overflow:hidden}
+.res .k{font-size:15px;color:var(--mute);font-weight:600;padding-right:120px}
+.bigrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding-right:120px;margin-top:4px}
+@media(max-width:600px){.res .k{padding-right:84px}.bigrow{padding-right:0}.stamp{width:76px!important;height:76px!important;top:10px!important;right:10px!important;font-size:10.5px!important}.stamp big{font-size:19px!important}}
+.bigrow .conv{margin:0;font-size:clamp(16px,1.8vw,20px);color:var(--mute);font-weight:600}.bigrow .conv:empty{display:none}.bigrow .conv span:last-child{margin-right:0}
+.wbig{font-size:clamp(24px,3.6vw,38px);line-height:1.1;font-weight:800;color:var(--co2);white-space:nowrap;letter-spacing:-.02em}.wbig:empty{display:none}
+.big{font-size:clamp(40px,6.4vw,72px);line-height:.98;font-weight:800;color:var(--co2);white-space:nowrap;overflow-wrap:normal;letter-spacing:-.035em}
+.big.bw{white-space:normal;text-wrap:balance;color:var(--gr);flex-basis:100%}
+.bigrow.pop .big,.bigrow.pop .wbig{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.94) rotate(-1deg)}55%{transform:scale(1.06) rotate(.6deg)}100%{transform:none}}
+.big,.wbig{transform-origin:left bottom;display:inline-block}
+.conv small{color:var(--mute);font-size:13px;margin-left:4px}
+.conv{font-size:16px;margin-top:6px;font-variant-numeric:tabular-nums}.conv span{white-space:nowrap;margin-right:14px}
+.real{font-size:16px;color:var(--mute);margin-top:8px;font-weight:500}
+.stamp{position:absolute;top:16px;right:16px;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--rani);color:#fff;border:2px solid var(--edge);font:800 12.5px/1.05 "Bricolage Grotesque";text-transform:uppercase;letter-spacing:0;transform:rotate(12deg) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1);box-shadow:3px 3px 0 var(--edge)}
+.stamp::before{content:'';position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(255,255,255,.7);animation:spin 18s linear infinite}
+.stamp.on{transform:rotate(12deg) scale(1)}.stamp big{display:block;font-size:26px}
+.stamp.alt{background:var(--zone);color:var(--ink)}.stamp.alt::before{border-color:var(--line)}
+.bd{margin:22px 0 6px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:12px;align-items:center;font-size:14.5px;font-weight:600}
+.row .bar{height:16px;background:var(--zone);border-radius:99px;overflow:hidden;border:2px solid var(--edge)}.row .bar i{display:block;height:100%;transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.res:not(.in) .bar i{transform:scaleX(0)}
+.row:nth-child(1) .bar i{background-image:repeating-linear-gradient(45deg,transparent 0 5px,rgba(0,0,0,.12) 5px 8px)!important}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.row{grid-template-columns:132px minmax(0,1fr);}.row .v{grid-column:1/-1;text-align:left;margin-top:-4px}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.facts div{position:relative;border:2px solid var(--edge);border-radius:14px;padding:14px 14px 12px 14px;font-size:13.5px;font-weight:500;transition:transform .2s;color:#16123a}
+.facts div{background:var(--zone);color:var(--ink)!important}.facts div:nth-child(2){background:var(--mari);color:#16123a!important}
+.facts div{box-shadow:4px 4px 0 var(--edge)}.facts.wig div{animation:tile .6s cubic-bezier(.3,1.6,.5,1) both}.facts.wig div:nth-child(2){animation-delay:.08s}.facts.wig div:nth-child(3){animation-delay:.16s}
+@keyframes tile{40%{transform:translateY(-8px) rotate(-3deg) scale(1.05)}}
+.facts div::before{animation:iconbob 2.2s ease-in-out infinite}@keyframes iconbob{50%{transform:translateY(-4px) rotate(-8deg)}}
+.facts div:hover{transform:rotate(-2.5deg) translateY(-5px) scale(1.03)}
+.facts div::before{content:'';display:block;width:34px;height:34px;margin-bottom:8px;background:no-repeat center/contain}
+.facts div:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M5 16c0-6 6-10 12-10s11 3 12 8l3 1v6l-3 1c-1 3-3 5-5 6v4h-5v-3h-5v3H9v-5c-3-2-4-5-4-8z' fill='%23e0397a' stroke='%2316123a' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='14' r='1.6' fill='%2316123a'/%3E%3Cpath d='M13 7.5h7' stroke='%2316123a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.facts div:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M8 31V4' stroke='%2316123a' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M8 5h20l-5 6 5 6H8z' fill='%231240e0' stroke='%2316123a' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.facts div:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M3 6h5l4 16h15l3-11H10' fill='none' stroke='%2316123a' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M11 11h19l-3 11H13z' fill='%23d9600b' stroke='%2316123a' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='28' r='2.4' fill='%2316123a'/%3E%3Ccircle cx='25' cy='28' r='2.4' fill='%2316123a'/%3E%3C/svg%3E")}
+.facts b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:22px;font-weight:800;white-space:nowrap;letter-spacing:-.02em;margin-bottom:2px}
+@media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}}
+.warn{color:var(--warn);font-size:14px;margin-top:8px;font-weight:700}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.facts div:nth-child(3){display:none}
+.facts div:nth-child(2){padding-right:76px}.facts .jarrow{display:block;position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0;padding:0;border:0}.facts .jarrow svg{width:54px;height:68px}
+@media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr)!important}}
+.more{margin-top:16px;border-top:2px dashed var(--line);padding-top:4px}.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:800;list-style:none;color:var(--co2)}.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:'+';display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--hero);color:#fff;transition:transform .25s}.more[open] summary::before{transform:rotate(45deg)}
+.mexp{font-size:14.5px;font-weight:600;color:var(--mute);margin:12px 0 0}
+.f label small{display:none}.f.hint label small{display:block;animation:drop .3s ease}
+.qi{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:2px solid var(--edge);background:var(--paper);font:800 11px/1 Figtree;cursor:pointer;vertical-align:1px;padding:0;color:var(--ink)}.f.hint .qi{background:var(--mari);color:#16123a}
+.jarrow{display:flex;align-items:center;gap:16px;margin-top:18px;padding:14px 16px;border:2px dashed var(--line);border-radius:14px}
+.jarrow svg{width:72px;height:90px;flex:none;overflow:visible;animation:jar 3s ease-in-out infinite}@keyframes jar{50%{transform:rotate(-5deg)}}
+.bub{animation:bub 2.4s ease-in infinite;transform-box:fill-box}.bub:nth-of-type(2){animation-delay:-.8s}.bub:nth-of-type(3){animation-delay:-1.6s}@keyframes bub{from{transform:translateY(20px);opacity:0}30%{opacity:.8}to{transform:translateY(-40px);opacity:0}}
+.jarrow p{margin:0;font-size:15px;font-weight:600}.jarrow p b{font-family:"Bricolage Grotesque";font-size:24px;font-weight:800;color:var(--rani);display:block;letter-spacing:-.02em}
+#liq{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.wave{animation:wave 2.6s linear infinite}@keyframes wave{to{transform:translateX(-40px)}}
+.chartcard{margin-top:26px;background:var(--card);border-top:12px solid var(--mari)!important;border:2px solid var(--edge);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(14px,2vw,24px)}
+.chartcard h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;font-weight:600;margin:10px 0 10px}.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:16px;height:16px;border-radius:5px;display:inline-block;border:2px solid var(--edge)}
+.fig svg{clip-path:inset(-20px -20px -20px -20px);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)}
+.fig:not(.in) svg{clip-path:inset(-20px 100% -20px -20px)}
+.fig svg text{font-family:Figtree;font-weight:600}
+.tip{position:absolute;pointer-events:none;background:#16123a;color:#fbf4e6;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:4px 4px 0 var(--mari);display:none;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+</style>
+<div class="wrap grid">
+ <form class="panel reveal" id="frm" autocomplete="off">
+  <h2><span class="n">1</span>Your earnings</h2>
+  <div class="presets" id="pre">
+   <button type="button" data-p="india"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 24V13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 14C8 14 5 11 5 6c5 0 8 3 8 8zM13 12c0-4 3-7 8-7 0 4-3 7-8 7z" fill="#16a67f" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Early career</button>
+   <button type="button" data-p="mid"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 25v-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="10" r="8.5" fill="#16a67f" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="9" r="2.2" fill="#ffb703" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="12" r="2.2" fill="#ffb703" stroke="currentColor" stroke-width="1.5"/></svg>Mid career</button>
+  </div>
+  <p class="note" style="margin:4px 0 6px">Sample figures to start you off.</p>
+  <div class="f"><label for="cur">Currency</label><select id="cur"><option>BHD</option><option>USD</option><option>GBP</option><option>INR</option></select></div>
+  <div class="f"><label for="pay">Monthly earnings<small>What you take home each month, after GOSI</small></label><input id="pay" type="text" inputmode="decimal"></div>
+  <div class="f"><label for="cost">Monthly expenses<small>Everything you spend in a month</small></label><input id="cost" type="text" inputmode="decimal"></div>
+  <div class="f"><label for="start">Savings today<small>Net worth you start with</small></label><input id="start" type="text" inputmode="decimal"></div>
+  <div class="f"><label for="age">Current age<small>In years</small></label><input id="age" type="number" min="15" max="80" step="1" inputmode="numeric"></div>
+  <details class="adv"><summary>Advanced options</summary>
+  <p class="note" style="margin:0 0 6px">Sensible defaults are filled in. Change them only if you want to.</p><p hidden>Defaults: income and expenses grow 3% a year; equity 8% and debt 4% a year, after fees; a 50/50 split throughout (6% a year). The safety buffer is off (BD 0); set one to switch new savings to 100% equity once you reach it. The independence target is 25× a year's expenses (the 4% withdrawal rule).</p>
+  <div class="f"><label for="rise">Income growth<small>% per year</small></label><input id="rise" type="number" step="0.1" inputmode="decimal"></div>
+  <div class="f"><label for="infl">Cost inflation<small>% per year, expenses grow by this</small></label><input id="infl" type="number" step="0.1" inputmode="decimal"></div>
+  <div class="f"><label for="eq">Equity return<small>% per year on the equity part</small></label><input id="eq" type="number" step="0.1" inputmode="decimal"></div>
+  <div class="f"><label for="debt">Debt return<small>% per year on the debt part</small></label><input id="debt" type="number" step="0.1" inputmode="decimal"></div>
+  <div class="f"><label for="split">Equity share<small>% of savings in equity, the rest in debt</small></label><input id="split" type="number" min="0" max="100" step="5" inputmode="numeric"></div>
+  <div class="f"><label for="buf">Safety buffer<small>Once net worth reaches this, new savings switch mix</small></label><input id="buf" type="text" inputmode="decimal"></div>
+  <div class="f"><label for="above">Equity share above buffer<small>% of new savings into equity after the buffer</small></label><input id="above" type="number" min="0" max="100" step="5" inputmode="numeric"></div>
+  <p class="note" id="blend" style="margin:2px 0 10px"></p>
+  <div class="f"><label for="yrs">Years to project</label><input id="yrs" type="number" min="1" max="50" step="1" inputmode="numeric"></div>
+  </details>
+<style>.fgt{margin:16px 0 0}.fgt button{background:none;border:0;padding:8px 0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.fgtok{font-weight:700;color:var(--ink)}.res .disc{margin:14px 0 0}</style>
+<p class="note fgt" id="fgt"><button type="button" id="forget">Forget my numbers</button> <span>Clears what this page saved on this device.</span></p>
+<script>{const b=document.getElementById('forget'),C=typeof CONFIG==='object'?CONFIG:{},k='nwp-v3'+(C.slug?'-'+C.slug:''),ks=C.slug?[k]:[k,'nwp-v2','nwp-v1'];
+let done=false;try{done=sessionStorage.getItem('nwp-forgot')===k;sessionStorage.removeItem('nwp-forgot')}catch(e){}
+if(done){const p=b.parentNode,m=document.createElement('span');m.className='fgtok';m.textContent='Your numbers were cleared from this device.';p.removeChild(p.querySelector('span'));p.appendChild(m)}
+b.addEventListener('click',()=>{try{ks.forEach(x=>localStorage.removeItem(x));sessionStorage.setItem('nwp-forgot',k)}catch(e){}location.reload()})}</script>
+ </form>
+
+ <div>
+  <section class="res reveal" aria-live="polite">
+   <div class="stamp" id="stamp" aria-hidden="true"></div>
+   <div class="k" id="rlab">Projected net worth</div>
+   <div class="bigrow" id="bigrow"><div class="big num bw" id="rwords">–</div><div class="wbig num" id="rbig"></div><div class="conv" id="rconv"></div></div>
+   <div class="real" id="rreal"></div>
+   <div class="facts" id="rfacts"></div>
+   <details class="more"><summary>Show the breakdown</summary>
+    <div class="bd" id="rbd"></div>
+    <p class="mexp" id="mexp"></p>
+   </details>
+   <span class="jarrow">
+    <svg viewBox="0 0 64 80" aria-hidden="true">
+     <defs><clipPath id="jarclip"><path d="M14 18h36v4c6 4 8 10 8 18v28c0 6-4 8-8 8H14c-4 0-8-2-8-8V40c0-8 2-14 8-18z"/></clipPath></defs>
+     <g clip-path="url(#jarclip)"><rect x="0" y="0" width="64" height="80" fill="var(--zone)"/>
+      <g id="liq" style="transform:translateY(62px)"><path class="wave" d="M0 8 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 v80 H0z" fill="#ffb703"/><circle class="bub" cx="22" cy="40" r="4" fill="#fff"/><circle class="bub" cx="40" cy="50" r="3" fill="#fff"/><circle class="bub" cx="30" cy="56" r="2.5" fill="#fff"/></g></g>
+     <path d="M14 18h36v4c6 4 8 10 8 18v28c0 6-4 8-8 8H14c-4 0-8-2-8-8V40c0-8 2-14 8-18z" fill="none" stroke="var(--edge)" stroke-width="3" stroke-linejoin="round"/>
+     <rect x="11" y="8" width="42" height="11" rx="3" fill="#e0397a" stroke="var(--edge)" stroke-width="3"/>
+    </svg>
+    <span id="jartxt" hidden></span>
+   </span>
+   <div class="warn" id="rwarn"></div>
+   <p class="note disc">An estimate, not financial advice. Exchange rates as of 7 Dec 2026.</p>
+  </section>
+  <div class="chartcard reveal">
+   <h3>Watch it grow</h3>
+   <div class="legend"><span><i class="sw" style="background:var(--co)"></i>Money you put in</span><span><i class="sw" style="background:var(--gr)"></i>Investment growth</span><span><i class="sw" style="height:0;border:0;border-top:3px dashed var(--ink);border-radius:0"></i>Independence target (25× yearly expenses)</span></div>
+   <div class="fig" id="fig"><svg id="ch" role="img" aria-label="Projected net worth by year"></svg><div class="tip" id="tip"></div></div>
+  </div>
+ </div>
+</div>
+</main>
+
+<div class="parade" aria-hidden="true"><style>
+.parade{overflow:hidden;padding:26px 0 30px}
+.parade>div{display:flex;gap:26px;width:max-content;animation:tick 34s linear infinite;--t:0deg}
+.parade svg{width:120px;height:60px;flex:none;animation:hop 1.6s ease-in-out infinite;filter:drop-shadow(4px 4px 0 rgba(22,18,58,.9))}
+.parade svg.c{width:56px;height:56px;align-self:center;animation:hop 1.6s ease-in-out infinite,spin 4s linear infinite}
+.parade svg:nth-child(2n){animation-delay:-.8s}
+@keyframes hop{50%{transform:translateY(-10px) rotate(-4deg)}}
+</style><div id="parade"></div></div>
+<section class="band yby" id="yby"><style>
+.yby{background:var(--hero);color:#fff;position:relative;margin-top:18px;background-image:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.05) 22px 44px)}
+.yby::before{content:'';position:absolute;left:0;right:0;top:-17px;height:18px;background:radial-gradient(circle at 18px 18px,var(--hero) 17.5px,transparent 18.5px) 0 0/36px 18px repeat-x}
+.tblwrap{background:var(--card);color:var(--ink);border:2px solid var(--edge);border-radius:var(--r);box-shadow:8px 8px 0 var(--mari);padding:6px 4px}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums;font-weight:500}
+.tbl th,.tbl td{padding:12px 14px;border-bottom:2px dashed var(--line);text-align:right;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+@media(max-width:1100px){.tbl{font-size:14.5px}.tbl th,.tbl td{padding:10px 8px}.tbl th{white-space:normal;font-size:12px;letter-spacing:.03em}}
+@media(max-width:760px){.tbl thead{display:none}.tbl,.tbl tbody{display:block}
+ .tbl tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:14px 12px;border-bottom:2px dashed var(--line)}.tbl tr:last-child{border-bottom:0}
+ .tbl td{display:block;padding:0;border:0;text-align:left!important;white-space:normal}
+ .tbl td::before{content:attr(data-l);display:block;font:800 11px/1.3 Figtree;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+ .tbl td:first-child{font-size:20px}.tbl td:first-child::before,.tbl td:nth-child(2)::before{display:inline;margin-right:6px}
+ .tbl td:nth-child(5){font-size:17px}}
+.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{font-weight:800;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.tbl td:nth-child(5){font-weight:800;color:var(--co2)}.tbl td:first-child{font-family:"Bricolage Grotesque";font-weight:800}
+.tbl tbody tr{transition:background .15s,transform .2s}.tbl tbody tr:hover{background:var(--mari);color:#16123a;transform:scale(1.01)}.tbl tbody tr:hover td{color:#16123a}
+.tblwrap.in .tbl tbody tr{animation:rowin .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--n,0)*.07s)}@keyframes rowin{from{opacity:0;transform:translateX(-30px)}}
+h2.s{font-size:clamp(36px,5vw,64px);line-height:1;margin:0 0 6px;font-weight:800;letter-spacing:-.03em}h2.s span{color:var(--mari);display:inline-block;animation:wob 2.4s ease-in-out infinite}
+.sub{margin:0 0 22px;font-size:17px;font-weight:500;opacity:.92}
+</style>
+<div class="wrap">
+ <h2 class="s reveal">Year by <span>year</span></h2>
+ 
+ <div class="tblwrap reveal"><table class="tbl"><thead><tr><th>Year</th><th>Age</th><th>Earnings / yr</th><th>Saved that year</th><th>Net worth</th><th>In today's money</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+</section>
+
+<section class="band hw" id="sec-info"><style>
+.hw{background:var(--mari);margin-top:0;position:relative}.hw::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:radial-gradient(circle at 18px 18px,var(--mari) 17.5px,transparent 18.5px) 0 0/36px 18px repeat-x}
+.notes{display:flex;gap:14px;margin:4px 0 14px;perspective:700px}
+.nc{flex:1;aspect-ratio:2/1;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1);cursor:pointer;border:0;background:none;padding:0}
+.nc:hover,.nc.f{transform:rotateY(180deg)}
+.nc>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.nc svg{width:100%;height:100%;filter:drop-shadow(3px 3px 0 var(--edge))}
+.nc .bk{transform:rotateY(180deg);display:grid;place-items:center;text-align:center;background:#16123a;color:var(--mari);border-radius:8px;font:800 clamp(13px,1.4vw,17px)/1.2 "Bricolage Grotesque";border:3px solid #16123a}
+.nc .bk small{display:block;color:#fff;font:600 11px Figtree}
+.nc:nth-child(1){animation:hop 2s ease-in-out infinite}.nc:nth-child(2){animation:hop 2s ease-in-out -.6s infinite}.nc:nth-child(3){animation:hop 2s ease-in-out -1.2s infinite}
+.ass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:820px){.ass{grid-template-columns:minmax(0,1fr)}}
+.ass>div{background:var(--card);border:2px solid var(--edge);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(18px,2.4vw,28px)}
+.rlist{margin-top:10px;border-top:2px solid var(--edge)}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:12px 0;border-bottom:2px dashed var(--line)}
+.rr b{font-weight:700;font-size:15px}.rr .rv{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rr small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.4}.rr small.own{color:var(--rani);font-weight:700}
+.ass h3{font-size:26px;margin:0 0 10px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.ass h3 i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:2px solid var(--edge);font-style:normal;font-size:19px}
+.rates summary{list-style:none;cursor:pointer}.rates summary::-webkit-details-marker{display:none}.rates summary h3{margin-bottom:2px}.rates[open] summary{margin-bottom:12px}
+.ass .f{grid-template-columns:minmax(0,1fr) 210px}
+.ass p,.ass li{max-width:68ch;font-size:15.5px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 15px "Bricolage Grotesque";border:2px solid var(--edge);background:var(--mari);color:#16123a}
+
+.btn2{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;border:2px solid var(--edge);background:var(--paper);font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--edge);transition:transform .15s,box-shadow .15s}
+.btn2:hover{transform:translate(-1px,-2px)}.btn2:active{transform:translate(3px,3px);box-shadow:none}
+footer{background:#16123a;color:#fbf4e6!important;padding:40px max(5vw,16px) 50px;text-align:center;font-size:14px;color:var(--mute);font-weight:500}
+footer .totop{margin:0 auto 22px;box-shadow:4px 4px 0 var(--rani)}footer .totop svg{animation:up 1.4s ease-in-out infinite}@keyframes up{50%{transform:translateY(-4px)}}
+footer b{font-family:"Bricolage Grotesque";color:var(--mari);font-size:18px;display:block;margin-bottom:4px}
+.confetti{position:fixed;top:0;left:0;width:10px;height:14px;pointer-events:none;z-index:50;border-radius:2px}
+</style>
+<div class="wrap ass">
+ <div class="reveal" id="sec-how">
+  <h3><i style="background:var(--mari);color:#16123a">?</i>How it works</h3>
+  <ul class="steps">
+   <li>Whatever is left after your expenses each month gets invested.</li>
+   <li>It grows every year, and so do your salary and your costs.</li>
+   <li>You're "free" when your savings reach 25 years of expenses.</li>
+  </ul>
+  <details class="more"><summary>Read the details</summary>
+  <ul class="steps" style="margin-top:6px">
+   <li>Each month, what's left of earnings after expenses is added to savings, and savings grow at the monthly equivalent of the return you set.</li>
+   <li>Earnings grow once a year by your income growth rate; expenses rise by inflation.</li>
+   <li>"In today's money" divides by inflation, so you can compare with prices now.</li>
+   <li>The independence target is 25× a year's expenses, a common rule of thumb (it comes from the "4% withdrawal" idea), not a guarantee.</li>
+   <li>Savings are split between equity and debt. Default returns (equity 8%, debt 4%) are deliberately conservative and meant to be after fees.</li>
+   <li>Savings follow the equity/debt split (default 50/50). The safety buffer is off by default; if you set one, new savings go 100% into equity once net worth reaches it, and money already invested keeps its mix.</li>
+   <li>Income and expenses both grow 3% a year by default, so your savings rate stays steady.</li>
+  </ul>
+  <p class="note">The independence target uses the 4% withdrawal rule. Default returns: equity 8%, debt 4%, after fees, split 50/50 (6% a year).</p>
+  </details>
+  <p class="note">A simple model, not financial advice. Real returns go up and down.</p>
+ </div>
+ <div class="reveal" id="sec-rates">
+  <details class="rates"><summary><h3><i style="background:var(--rani);color:#fff">⇄</i>Using another currency?</h3><span class="note">Tap to see or change exchange rates</span></summary>
+  <div class="notes" id="notes" aria-hidden="true"><button type="button" tabindex="-1" class="nc" data-k="GBP"><svg><use href="#n-gbp"/></svg><span class="bk"></span></button><button type="button" tabindex="-1" class="nc" data-k="INR"><svg><use href="#n-inr"/></svg><span class="bk"></span></button><button type="button" tabindex="-1" class="nc" data-k="USD"><svg><use href="#n-usd"/></svg><span class="bk"></span></button></div>
+  <p class="note" style="margin:0 0 4px">Every rate is in Bahraini dinars. Pick a currency, then type how many dinars one unit is worth (for rupees, per ₹100).</p>
+  <div class="f"><label for="rc">Currency to set</label><select id="rc"><option value="USD">US dollar (USD)</option><option value="GBP">British pound (GBP)</option><option value="INR">Indian rupee (INR)</option></select></div>
+  <div class="f"><label for="rv" id="rvl">BD per $1</label><input id="rv" type="number" min="0" step="any" inputmode="decimal"></div>
+  <div class="rlist" id="rlist"></div>
+  <div class="presets" style="margin-top:14px"><button type="button" class="btn2" id="rreset">Reset to source rates</button></div>
+  <p class="note" id="rnote"></p>
+  </details>
+ </div>
+</div>
+</section>
+<footer><a class="btn totop" href="#top" aria-label="Back to the top of the page">Back to top <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a><b data-t="tag" data-dot="1"></b>Your numbers stay in your browser. This page never asks for logins, bank details or money. This is a simple model, not financial advice.</footer>
+<script>
+/* Look-and-feel only: theme, reveals, sliders, tickers, money rain, number tween, stamp, jar, confetti. No calculator maths here. */
+(()=>{
+const root=document.documentElement,$=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+$('theme').addEventListener('click',e=>{
+ const go=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('nwp-theme',root.dataset.theme)}catch(x){}};
+ if(!document.startViewTransition||RM)return go();
+ const b=$('theme').getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(go).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.6,0,.2,1)',pseudoElement:'::view-transition-new(root)'}));
+});
+
+/* tickers and money parade */
+const N=k=>`<svg${k[0]==='c'?' class="c"':''}><use href="#${k}"/></svg>`;
+window.nwTicker=()=>{const words=[TR('Salary in','الراتب داخل'),nwt('out'),TR('Compounding does the rest','والأرباح تكبر بروحها'),nwt('q'),nwt('tag'),TR('Freedom has a number','للحرية رقم')],cs=['c-bhd','c-usd','c-gbp'];
+ const a=words.map((w,i)=>`<span>${w}${N(cs[i%3])}</span>`).join('');document.querySelector('.ticker .a .tr').innerHTML=a+a};nwTicker();
+window.nwTicker2=()=>{const b=['n-bhd','n-usd','n-gbp','n-inr'].map((n,i)=>`<span>${N(n)}${TR(['Dinar','Dollar','Pound','Rupee'][i]+' power','قوة '+['الدينار','الدولار','الجنيه','الروبية'][i])}</span>`).join('');
+ document.querySelector('.ticker .b .tr').innerHTML=b+b+b+b};nwTicker2();{
+ const p=['n-bhd','c-bhd','n-usd','c-usd','n-gbp','c-gbp','n-inr','c-bhd'].map(N).join('');$('parade').innerHTML=p+p+p;}
+
+/* tap-for-hint buttons on form labels */
+for(const sm of document.querySelectorAll('#frm .f label small')){const lb=sm.parentElement,b=document.createElement('button');b.type='button';b.className='qi';b.textContent='i';b.setAttribute('aria-label','What does this mean?');lb.insertBefore(b,sm);b.addEventListener('click',e=>{e.preventDefault();lb.parentElement.classList.toggle('hint')})}
+/* scroll progress coin */
+const prog=document.querySelector('.prog');
+addEventListener('scroll',()=>{const d=document.documentElement,k=Math.min(1,scrollY/Math.max(1,d.scrollHeight-innerHeight));prog.style.setProperty('--sp',k*100+'%');prog.style.setProperty('--spn',k)},{passive:true});
+
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});
+document.querySelectorAll('.reveal,#fig').forEach(el=>io.observe(el));
+
+function paint(){for(const r of document.querySelectorAll('input.sl')){const a=+r.min||0,b=+r.max||100,v=b>a?(+r.value-a)/(b-a)*100:0;r.style.setProperty('--p',Math.max(0,Math.min(100,v))+'%')}}
+document.addEventListener('input',paint);
+
+/* bursts: confetti and flying money */
+const COLS=['#ffc21a','#f2467f','#1240e0','#d9600b'];
+function burst(x,y,n,money){
+ if(RM)return;
+ for(let i=0;i<n;i++){
+  let d;
+  if(money){d=document.createElementNS('http://www.w3.org/2000/svg','svg');const k=['n-bhd','n-usd','n-gbp','c-bhd','c-usd','c-gbp'][i%6];d.setAttribute('class','burst'+(k[0]==='n'?' n':''));d.innerHTML=`<use href="#${k}"/>`}
+  else{d=document.createElement('i');d.className='confetti';d.style.background=COLS[i%COLS.length];if(i%3==0)d.style.borderRadius='50%'}
+  document.body.appendChild(d);
+  const a=Math.random()*Math.PI*2,sp=120+Math.random()*260,dx=Math.cos(a)*sp,dy=Math.sin(a)*sp-200,r=(Math.random()-.5)*900;
+  d.animate([{transform:`translate(${x}px,${y}px) rotate(0) scale(.3)`,opacity:1},{transform:`translate(${x+dx*.7}px,${y+dy}px) rotate(${r/2}deg) scale(1)`,opacity:1,offset:.4},{transform:`translate(${x+dx}px,${y+dy+520}px) rotate(${r}deg) scale(.9)`,opacity:0}],{duration:1600+Math.random()*900,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>d.remove();
+ }
+}
+const plant=$('plant');
+const shake=e=>{const b=plant.getBoundingClientRect();plant.classList.remove('shake');void plant.getBoundingClientRect();plant.classList.add('shake');burst(b.left+b.width/2,b.top+b.height*.35,18,true);document.querySelector('.tap')?.remove()};
+plant.addEventListener('click',shake);plant.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shake()}});
+
+/* flip notes show the dinar rate on the back */
+function notes(){const m={};for(const r of document.querySelectorAll('#rlist .rr')){const k=r.querySelector('b')?.textContent||'',v=r.querySelector('.rv')?.textContent||'';m[r.dataset.k]=v}
+ for(const n of document.querySelectorAll('.nc'))n.querySelector('.bk').innerHTML=`${({GBP:'£1',INR:'₹100',USD:'$1'})[n.dataset.k]} = ${m[n.dataset.k]||''}<small>${TR('tap or hover to flip','اضغطي عشان تقلبينها')}</small>`}
+new MutationObserver(notes).observe($('rlist'),{childList:true,subtree:true});notes();
+document.querySelectorAll('.nc').forEach(n=>n.addEventListener('click',()=>n.classList.toggle('f')));
+
+/* headline number: roll from old value to new */
+let shownV=0,raf=0;
+function roll(el,from,to,dur){
+ cancelAnimationFrame(raf);const t=[...el.childNodes].find(n=>n.nodeType===3);if(!t||RM)return;
+ const final=t.textContent,t0=performance.now();
+ const step=now=>{if(!t.isConnected)return;const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);t.textContent=k<1?Math.round(from+(to-from)*e).toLocaleString('en-US'):final;if(k<1)raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step);
+}
+const JAR=document.querySelector('.jarrow');
+let prev=null,first=true,wigT=0;
+addEventListener('nw:render',({detail:d})=>{
+ {const t=$('rfacts').children;if(t[1])t[1].appendChild(JAR);if(t[2])$('mexp').textContent=t[2].textContent.replace(/(year \d+)/,'$1: ').replace(/(\d)Compared/,'$1, compared').replace(/(السنة \d+)/,'$1: ').replace(/(\d)(مقارنة)/,'$1، $2')}
+  paint();
+ const v=Math.round(d.realINR);
+ if(first){const el=$('rbig'),go=()=>roll(el,0,v,1600);const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();go()}});o.observe(el)}
+ else if(v!==prev){const b=$('bigrow');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');roll($('rbig'),prev,v,550)}
+ const fx=$('rfacts');fx.classList.remove('wig');clearTimeout(wigT);if(!first)wigT=setTimeout(()=>fx.classList.add('wig'),200);
+ if(!first&&prev!==null&&prev<1e6&&v>=1e6){const b=$('rwords').getBoundingClientRect();burst(b.left+120,b.top+30,50,false);burst(b.left+120,b.top+30,14,true)}
+ const st=$('stamp');
+ if(v>=1e6){const bn=v>=1e9,mn=Math.floor(v/(bn?1e9:1e6));st.innerHTML=`<span>${mn>1?'<big>'+mn+'×</big>':'<big>✓</big>'}${nwt(bn?'s3':'s1')}</span>`;st.classList.remove('alt');st.classList.add('on')}
+ else if(v>=1e4){st.innerHTML=`<span><big>${Math.floor(v/1e3)}K</big>${nwt('s2')}</span>`;st.classList.add('on','alt')}
+ else st.classList.remove('on');
+ const f=d.target>0?Math.max(0,d.bal/d.target):0,lvl=Math.min(1,f);
+ $('liq').style.transform=`translateY(${(76-56*lvl).toFixed(1)}px)`;
+ $('jartxt').innerHTML=NWL==='ar'?(f>=1?`<b>جرة الحرية امتلت${d.fiAge?' في عمر '+d.fiAge:''}</b>ثروتك تعدّي 25 ضعف مصاريف السنة خلال ${d.yrs} سنة.`:`<b>وصلت ${Math.round(f*100)}% من الطريق</b>هذا قد شنو تقرّبين من هدف الاستقلال بحلول السنة ${d.yrs}.${d.fiAge?` تمتلي في عمر ${d.fiAge}.`:''}`):f>=1?`<b>Freedom jar full${d.fiAge?' at age '+d.fiAge:''}</b>Your net worth passes 25× a year's expenses within ${d.yrs} years.`:`<b>${Math.round(f*100)}% of the way</b>That's how close you get to your independence target by year ${d.yrs}.${d.fiAge?` Full at age ${d.fiAge}.`:''}`;
+ const rows=$('tb').rows;const L=[...document.querySelectorAll('.tbl thead th')].map(t=>t.textContent);for(let i=0;i<rows.length;i++){rows[i].style.setProperty('--n',i);[...rows[i].cells].forEach((c,j)=>c.dataset.l=L[j]||'')}
+ prev=v;first=false;
+});
+})();
+</script>
+<script>window.DEMO_MODE='A'</script>
+<style>
+.livebar{position:sticky;bottom:12px;margin:18px -6px 0;z-index:45;display:none;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#16123a;color:#fff;border:2px solid #16123a;box-shadow:4px 4px 0 var(--mari);cursor:pointer}
+.livebar{flex-wrap:wrap}.livebar .lb1{flex:1;min-width:0}
+.livebar .lbgo{flex-basis:100%;width:100%;margin:10px 0 2px;min-height:48px;justify-content:center;font-size:16.5px;box-shadow:3px 3px 0 #000;border-color:#000}.livebar .lbgo::after{display:none}
+.livebar small{display:block;font:800 12px/1.25 Figtree;color:var(--mari);white-space:normal}
+.livebar b{display:block;font:800 19px/1.15 "Bricolage Grotesque";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.livebar .lb2{text-align:right;font:600 12px/1.2 Figtree;color:#cfcbe6}.livebar .lb2 b{font-size:17px;color:#fff}
+.livebar .go{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mari);color:#16123a;font:900 18px/1 Figtree;flex:none}
+.livebar.bump b{animation:lbpop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes lbpop{50%{transform:scale(1.06)}}
+.seebtn{display:none;width:100%;justify-content:center;margin-top:16px;min-height:54px;font-size:17px}
+.res.stale>*:not(.stalemsg),.chartcard.stale>*:not(.stalemsg){filter:blur(7px);opacity:.45;pointer-events:none;transition:filter .4s,opacity .4s}
+.stalemsg{display:none}
+.res.stale .stalemsg,.chartcard.stale .stalemsg{display:grid;place-items:center;position:absolute;inset:0;z-index:5;text-align:center;padding:20px;font:800 18px/1.3 "Bricolage Grotesque";color:var(--ink)}
+.chartcard{position:relative}
+@media(max-width:760px){.livebar{display:flex}.seebtn{display:inline-flex}}
+</style>
+<script>
+(()=>{
+const MODE=window.DEMO_MODE; // 'A' bar + button, 'B' button only, 'C' bar only
+const phone=()=>matchMedia('(max-width:760px)').matches;
+const $=id=>document.getElementById(id),res=document.querySelector('.res'),frm=$('frm'),chart=document.querySelector('.chartcard');
+const goRes=()=>{const y=()=>res.getBoundingClientRect().top+scrollY-14;scrollTo({top:y(),behavior:'smooth'});setTimeout(()=>{if(Math.abs(res.getBoundingClientRect().top-14)>4)scrollTo({top:y(),behavior:'smooth'})},700)};
+if(MODE==='B'){
+ const b=document.createElement('button');b.type='button';b.className='btn seebtn';b.innerHTML='See my net worth <span aria-hidden="true">↓</span>';
+ frm.appendChild(b);b.addEventListener('click',()=>{if(MODE==='B'){res.classList.remove('stale');chart.classList.remove('stale')}goRes()});
+}
+if(MODE==='B'){
+ for(const el of [res,chart]){const m=document.createElement('div');m.className='stalemsg';m.textContent='Fill in your numbers, then tap "See my net worth"';el.appendChild(m)}
+ const stale=()=>{if(phone()){res.classList.add('stale');chart.classList.add('stale')}};
+ stale();frm.addEventListener('input',stale);
+}
+if(MODE==='A'||MODE==='C'){
+ const bar=document.createElement('div');bar.className='livebar';bar.setAttribute('role','button');bar.tabIndex=0;
+ bar.innerHTML='<div class="lb1"><small id="lbl">Your net worth</small><b id="lbv">–</b></div><div class="lb2">Free at<b id="lbf">–</b></div>'+(MODE==='A'?'<span class="btn seebtn lbgo">See my net worth <span aria-hidden="true">↓</span></span>':'<span class="go" aria-hidden="true">↓</span>');
+ frm.appendChild(bar);bar.addEventListener('click',goRes);
+ addEventListener('nw:render',({detail:d})=>{const w=d.finWords,old=$('lbv').textContent;$('lbv').textContent=w;$('lbf').textContent=d.fiAge?TR('age ','')+d.fiAge:'—';$('lbl').textContent=TR(`Your net worth after ${d.yrs} years`,`ثروتك بعد ${d.yrs} سنة`);
+  if(old!==w){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump')}});
+}
+})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const F=['cur','pay','cost','start','age','rise','infl','eq','debt','split','buf','above','yrs'];
+const PRE={
+ early:{cur:'BHD',pay:700,cost:520,start:500,rise:5,infl:2.5,ret:7,yrs:30},
+ mid:{cur:'BHD',pay:1600,cost:1100,start:30000,age:35,yrs:15},
+ india:{cur:'BHD',pay:800,cost:550,start:0,age:25,yrs:25}
+};
+const DEF_P={GBP:0.48824,USD:0.376,INR:0.0040548}; // dinars per unit (CBB peg 0.376/USD; ECB 7 Dec 2026 for GBP and INR)
+const SYM={GBP:'£1',USD:'$1',INR:'₹100'},MUL={GBP:1,USD:1,INR:100};
+const CUR=['USD','BHD','INR','GBP'];
+const HC='BHD'; // headline currency on this page
+const others=c=>(c==='GBP'||c==='USD')?['INR']:c==='INR'?['USD']:CUR.filter(x=>x!==c);
+let P={BHD:1,...DEF_P};
+let S={};
+const C=typeof CONFIG==='object'?CONFIG:{};
+const KEY='nwp-v3'+(C.slug?'-'+C.slug:''),OLDKEYS=C.slug?[]:['nwp-v2','nwp-v1'];
+if(C.name){$('hh').textContent=C.name+', where is your money taking you?'}
+if(C.goal){$('goal').textContent=C.goal;$('goal').hidden=false}
+if(C.note){$('pnt').textContent=C.note;$('pnf').textContent=C.from?'— '+C.from:'';$('pn').hidden=false}
+if(C.showPresets===false){$('pre').style.display='none';$('pre').nextElementSibling.hidden=true}
+{const sh=C.show||{};if(sh.table===false)$('yby').hidden=true;
+ if(sh.how===false)$('sec-how').hidden=true;if(sh.rates===false)$('sec-rates').hidden=true;
+ if(sh.how===false&&sh.rates===false)$('sec-info').hidden=true;
+ else if(sh.how===false||sh.rates===false)document.querySelector('#sec-info .ass').style.gridTemplateColumns='minmax(0,1fr)'}
+
+const fmt=(v,c,compact)=>{
+ try{const o=new Intl.NumberFormat(c==='INR'?'en-IN':'en-US',{style:'currency',currency:c,maximumFractionDigits:compact?1:0,notation:compact?'compact':'standard'}).format(v);return c==='BHD'?o.replace(/BHD\s?/,CS()+' '):o}
+ catch(e){return c+' '+Math.round(v).toLocaleString()}
+};
+const conv=(v,from,to)=>v*P[from]/P[to];
+const pct=v=>(Math.round(v*10)/10).toFixed(1)+'%';
+
+function read(){
+ const p={cur:$('cur').value};
+ for(const k of F.slice(1)){const n=num($(k).value);p[k]=isFinite(n)?n:0}
+ p.yrs=Math.min(50,Math.max(1,Math.round(p.yrs||1)));
+ p.age=Math.min(80,Math.max(15,Math.round(p.age||25)));
+ p.split=Math.min(100,Math.max(0,p.split));p.above=Math.min(100,Math.max(0,p.above));p.buf=Math.max(0,p.buf);
+ p.ret=p.split/100*p.eq+(1-p.split/100)*p.debt;
+ return p;
+}
+const MONEY=['pay','cost','start','buf'];
+const ADV={rise:3,infl:3,eq:8,debt:4,split:50,buf:0,above:100,yrs:25};
+const RANGE={pay:[0,1e4],cost:[0,1e4],start:[0,2.5e5],buf:[0,2.5e5],age:[15,80,1],rise:[0,20,0.1],infl:[0,15,0.1],eq:[0,25,0.1],debt:[0,15,0.1],split:[0,100,5],above:[0,100,5],yrs:[1,50,1]};
+const nice=v=>{if(!(v>0))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e};
+function num(s){return parseFloat(String(s).replace(/[^0-9.\-]/g,''))}
+const grp=(v,c)=>isFinite(v)?v.toLocaleString(c==='INR'?'en-IN':'en-US',{maximumFractionDigits:2}):'';
+const SL={};
+function words(v,c){
+ if(!isFinite(v))return '';const neg=v<0;v=Math.abs(v);const out=[];const g=n=>Math.floor(n).toLocaleString(c==='INR'?'en-IN':'en-US');
+ if(c==='INR'){const cr=Math.floor(v/1e7),lk=Math.floor(v%1e7/1e5);if(cr)out.push(g(cr)+(cr===1?' crore':' crores'));if(lk)out.push(lk+(lk===1?' lakh':' lakhs'))}
+ else{const b=Math.floor(v/1e9),m=Math.floor(v%1e9/1e6),t=Math.floor(v%1e6/1e3);if(b)out.push(g(b)+TR(' billion',' مليار'));if(m)out.push(m+TR(' million',' مليون'));if(t)out.push(t+TR(' thousand',' ألف'))}
+ return out.length?(neg?TR('minus ','سالب '):'')+out.join(TR(' ',' و')):'';
+}
+function syncSl(k){const v=num($(k).value);if(isFinite(v)&&SL[k])SL[k].value=v}
+function ranges(){if(!SL.pay)return;const c=$('cur').value;for(const k of MONEY){const mx=nice(RANGE[k][1]/P[c]);SL[k].min=0;SL[k].max=mx;SL[k].step=nice(mx/400)}for(const k of ['age','rise','infl','eq','debt','split','above','yrs']){const [a,b,s]=RANGE[k];SL[k].min=a;SL[k].max=b;SL[k].step=s}for(const k of F.slice(1))syncSl(k)}
+function regroup(el){
+ const c=$('cur').value,pos=el.selectionStart??el.value.length,before=el.value.slice(0,pos).replace(/[^0-9.]/g,'').length;
+ const raw=el.value.replace(/[^0-9.\-]/g,'');
+ if(raw===''||raw==='-'||raw.endsWith('.'))return;
+ const dec=Math.min(2,raw.includes('.')?raw.split('.')[1].length:0),v=num(raw);if(!isFinite(v))return;
+ const s=v.toLocaleString(c==='INR'?'en-IN':'en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+ el.value=s;let n=0,i=0;while(i<s.length&&n<before){if(/[0-9.]/.test(s[i]))n++;i++}
+ try{el.setSelectionRange(i,i)}catch(e){}
+}
+function fill(p){$('cur').value=p.cur;for(const k of F.slice(1))$(k).value=MONEY.includes(k)?grp(+p[k],p.cur):p[k];ranges()}
+
+function sim(p){
+ const rmE=Math.pow(1+p.eq/100,1/12)-1,rmD=Math.pow(1+p.debt/100,1/12)-1;
+ let E=p.start*p.split/100,D=p.start-E,bal=p.start,pay=p.pay,cost=p.cost,contrib=0,fiYear=null,crossYear=null;
+ const share=()=>{const t=E+D;return t>0?E/t:p.split/100};
+ const rows=[{y:0,bal,principal:p.start,pay:pay*12,saved:0,cost:cost*12,eqs:share()}];
+ for(let y=1;y<=p.yrs;y++){
+  let sv=0;
+  for(let m=0;m<12;m++){
+   E*=1+rmE;D*=1+rmD;const s=pay-cost,t=E+D;
+   if(s>=0){const sh=(p.buf>0&&t>=p.buf?p.above:p.split)/100;E+=s*sh;D+=s*(1-sh)}
+   else if(t>0){E+=s*E/t;D+=s*D/t}else D+=s;
+   bal=E+D;sv+=s;
+  }
+  if(crossYear===null&&p.buf>0&&bal>=p.buf)crossYear=y;
+  contrib+=sv;
+  rows.push({y,bal,principal:p.start+contrib,pay:pay*12,saved:sv,cost:cost*12,eqs:share()});
+  if(fiYear===null&&cost>0&&bal>=25*cost*12)fiYear=y;
+  pay*=1+p.rise/100;cost*=1+p.infl/100;
+ }
+ const es=share();
+ return {rows,contrib,fiYear,crossYear,endShare:es,endRet:es*p.eq+(1-es)*p.debt,startBuf:p.buf>0&&p.start>=p.buf};
+}
+
+function render(){
+ const p=read();
+ try{localStorage.setItem(KEY,JSON.stringify({p,P}))}catch(e){}
+ const r=sim(p),c=p.cur,last=r.rows[r.rows.length-1],fin=last.bal;
+ const real=fin/Math.pow(1+p.infl/100,p.yrs);
+ S={rows:r.rows,cur:c,infl:p.infl};
+ $('rlab').textContent=TR(`Net worth after ${p.yrs} year${p.yrs>1?'s':''}, in today's money`,`ثروتك بعد ${p.yrs} سنة، بقيمة فلوس اليوم`);
+ const sec=[c,...others(c)].filter(x=>x!==HC);
+ {const hv=conv(real,c,HC),w=words(hv,HC),n=Math.round(hv).toLocaleString('en-US');
+ if(w){$('rbig').innerHTML=`<span class="rs2" style="display:inline-block">${CS()}</span>${n}`;$('rwords').innerHTML=`<span class="rs">${CS()} </span>${w}`}else{$('rwords').textContent=CS()+' '+n;$('rbig').textContent=''}indent()}
+ $('rconv').innerHTML=sec.map(x=>`<span>≈ ${fmt(conv(real,c,x),x)}</span>`).join('');
+ {const ri=conv(fin,c,HC),rw=words(ri,HC);
+ const vb=`<b style="color:var(--gr);font-weight:600">${rw?CS()+' '+rw:fmt(ri,HC)}</b>`;$('rreal').innerHTML=TR(`That's ${vb} after ${p.yrs} year${p.yrs>1?'s':''}, before adjusting for ${p.infl}% inflation`,`يعني ${vb} بعد ${p.yrs} سنة، قبل حساب تضخم ${p.infl}%`);}
+ {const rd=v=>Math.round(v*10)/10,bw=fmt(p.buf,c);
+  let t=TR(`Starting mix: ${p.split}% equity at ${p.eq}%, ${100-p.split}% debt at ${p.debt}%, so about ${rd(p.ret)}% a year. `,`التوزيع في البداية: ${p.split}% أسهم بعائد ${p.eq}%، و${100-p.split}% سندات بعائد ${p.debt}%، يعني تقريباً ${rd(p.ret)}% في السنة. `);
+  if(p.buf<=0)t+=TR('No safety buffer set.','ما في مبلغ أمان.');
+  else if(r.startBuf)t+=TR(`You already have the ${bw} buffer, so new savings go ${p.above}% into equity from the start. `,`عندك مبلغ الأمان ${bw} من الحين، فالمدخرات الجديدة تروح ${p.above}% للأسهم من البداية. `);
+  else if(r.crossYear)t+=TR(`The ${bw} buffer is reached in year ${r.crossYear}. After that, new savings go ${p.above}% into equity. `,`توصلين لمبلغ الأمان ${bw} في السنة ${r.crossYear}. بعدها المدخرات الجديدة تروح ${p.above}% للأسهم. `);
+  else t+=TR(`The ${bw} buffer isn't reached within ${p.yrs} years, so the mix stays the same. `,`ما توصلين لمبلغ الأمان ${bw} خلال ${p.yrs} سنة، فالتوزيع يظل نفسه. `);
+  if(p.buf>0&&(r.crossYear||r.startBuf))t+=TR(`By year ${p.yrs} the portfolio is ${Math.round(r.endShare*100)}% equity, earning about ${rd(r.endRet)}% a year.`,`بحلول السنة ${p.yrs} المحفظة ${Math.round(r.endShare*100)}% أسهم، وتكسب تقريباً ${rd(r.endRet)}% في السنة.`);
+  $('blend').textContent=t;}
+ const growth=fin-p.start-r.contrib;
+ const parts=[[TR('Savings today','مدخراتك اليوم'),p.start,'var(--line)'],[TR('Money you put in','الفلوس اللي حطيتيها'),r.contrib,'var(--co)'],[TR('Investment growth','أرباح الاستثمار'),growth,'var(--gr)']];
+ $('rbd').innerHTML=parts.map(([l,v,col])=>{const sh=fin>0?v/fin*100:0;return `<div class="row"><span>${l}</span><span class="bar"><i style="width:${Math.max(0,Math.min(100,sh))}%;background:${col}"></i></span><span class="v">${fmt(v,c)} · ${pct(sh)}</span></div>`}).join('');
+ const sNow=p.pay-p.cost,rate=p.pay>0?sNow/p.pay*100:0;
+ let fiTxt,fiSub=TR('25× yearly expenses','25 ضعف مصاريف السنة');
+ const fy=r.fiYear||sim({...p,yrs:100}).fiYear;
+ if(fy){fiTxt=TR('Age ','عمر ')+(p.age+fy);fiSub=TR(`In year ${fy} · 25× yearly expenses`,`في السنة ${fy} · 25 ضعف مصاريف السنة`)}
+ else{{fiTxt=TR('Not reached','ما توصلين');fiSub=TR('Not within 100 years at these settings','مو خلال 100 سنة بهالأرقام')}}
+ $('rfacts').innerHTML=TR(`<div>Saving now<b>${fmt(sNow,c)}/mo</b>${pct(rate)} of earnings</div><div>Independence target hit<b>${fiTxt}</b>${fiSub}</div><div>Monthly expenses in year ${p.yrs}<b>${fmt(last.cost/12,c)}</b>Compared with ${fmt(p.cost,c)} today, at ${p.infl}% inflation</div>`,`<div>توفيرك الحين<b>${fmt(sNow,c)} بالشهر</b>${pct(rate)} من دخلك</div><div>توصلين لهدف الاستقلال<b>${fiTxt}</b>${fiSub}</div><div>مصاريفك الشهرية في السنة ${p.yrs}<b>${fmt(last.cost/12,c)}</b>مقارنة بـ ${fmt(p.cost,c)} اليوم، مع تضخم ${p.infl}%</div>`);
+ $('rwarn').textContent=sNow<0?TR('Monthly expenses are higher than earnings, so savings shrink each month.','مصاريفك الشهرية أكثر من دخلك، فالمدخرات تنقص كل شهر.'):(fin<0?TR('Net worth ends below zero.','ثروتك تخلص تحت الصفر.'):'');
+ const show=new Set([1,5,10,15,20,25,30,35,40,45,50,p.yrs]);
+ $('tb').innerHTML=r.rows.filter(x=>show.has(x.y)&&x.y<=p.yrs).map(x=>`<tr><td>${x.y}</td><td>${p.age+x.y}</td><td>${fmt(x.pay,c)}</td><td>${fmt(x.saved,c)}</td><td>${fmt(x.bal,c)}</td><td>${fmt(x.bal/Math.pow(1+p.infl/100,x.y),c)}</td></tr>`).join('');
+ draw();
+ window.dispatchEvent(new CustomEvent('nw:render',{detail:{realINR:conv(real,c,HC),finINR:conv(fin,c,HC),finWords:(words(conv(fin,c,HC),HC)?CS()+' '+words(conv(fin,c,HC),HC):fmt(conv(fin,c,HC),HC)),bal:fin,target:25*last.cost,yrs:p.yrs,fiAge:fy?p.age+fy:null}}));
+}
+
+function indent(){const s=$('rwords').querySelector('.rs'),t=$('rbig').querySelector('.rs2');if(s&&t)t.style.width=s.getBoundingClientRect().width+'px'}
+new ResizeObserver(indent).observe($('rwords'));document.fonts?.ready.then(indent);
+const s=$('ch'),tip=$('tip'),fig=$('fig');
+let geo=null;
+function draw(){
+ if(!S.rows)return;
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const small=W<520,L=small?8:72,Rp=12,T=14,B=30,rows=S.rows,N=rows.length-1,c=S.cur;
+ const fi=rows.map(r=>25*r.cost);
+ const ymax=Math.max(1,...rows.map(r=>r.bal),...fi)*1.06;
+ const x=i=>L+(W-L-Rp)*i/Math.max(1,N),y=v=>T+(H-T-B)*(1-Math.max(0,v)/ymax);
+ geo={x,y,L,Rp,W,N,T,B,H};
+ let g='';
+ for(let k=0;k<=4;k++){const v=ymax/1.06*k/4,yy=y(v);g+=`<line x1="${L}" x2="${W-Rp}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;if(!small)g+=`<text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(v,c,true)}</text>`}
+ const step=N>30?10:N>12?5:N>6?2:1;
+ for(let i=0;i<=N;i+=step)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${i===0?TR('Now','الحين'):TR('Yr ','سنة ')+i}</text>`;
+ const base=`${x(N)},${y(0)} ${x(0)},${y(0)}`;
+ const tot=rows.map((r,i)=>`${x(i)},${y(r.bal)}`).join(' ');
+ const pr=rows.map((r,i)=>`${x(i)},${y(Math.min(r.principal,r.bal))}`).join(' ');
+ const fl=fi.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+ g+=`<polygon points="${tot} ${base}" fill="var(--gr)"/><polygon points="${pr} ${base}" fill="var(--co)"/>`;
+ g+=`<polyline points="${fl}" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linejoin="round" opacity=".85"/>`;
+ g+=`<polyline points="${fl}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="9 6" stroke-linejoin="round"/>`;
+ {const ty=y(fi[N]);g+=`<text x="${x(N)-4}" y="${ty<T+18?ty+18:ty-8}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke">${TR('Independence target','هدف الاستقلال')}</text>`}
+ g+=`<line id="hx" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1" opacity="0"/><circle id="hd" r="7" fill="var(--card)" stroke="var(--ink)" stroke-width="3" opacity="0"/>`;
+ s.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+fig.addEventListener('pointermove',e=>{
+ if(!geo||!S.rows)return;
+ const b=s.getBoundingClientRect(),px=e.clientX-b.left;
+ const i=Math.max(0,Math.min(geo.N,Math.round((px-geo.L)/(geo.W-geo.L-geo.Rp)*geo.N)));
+ const r=S.rows[i],c=S.cur,hx=document.getElementById('hx');
+ if(hx){hx.setAttribute('x1',geo.x(i));hx.setAttribute('x2',geo.x(i));hx.setAttribute('opacity','.5')}
+ {const hd=document.getElementById('hd');if(hd){hd.setAttribute('cx',geo.x(i));hd.setAttribute('cy',geo.y(r.bal));hd.setAttribute('opacity','1')}}
+ tip.textContent='';
+ const lines=NWL==='ar'?[i===0?'الحين':'السنة '+i,'الثروة: '+fmt(r.bal,c),'اللي حطيتيه: '+fmt(r.principal,c),'الأرباح: '+fmt(r.bal-r.principal,c),'نسبة الأسهم: '+Math.round((r.eqs??0)*100)+'%','الهدف: '+fmt(25*r.cost,c)]:[i===0?'Now':'Year '+i,'Net worth: '+fmt(r.bal,c),'Put in: '+fmt(r.principal,c),'Growth: '+fmt(r.bal-r.principal,c),'Equity share: '+Math.round((r.eqs??0)*100)+'%','Target: '+fmt(25*r.cost,c)];
+ lines.forEach((t,k)=>{const d=document.createElement('div');d.textContent=t;if(!k)d.style.fontWeight='600';tip.appendChild(d)});
+ tip.style.display='block';
+ const tw=tip.offsetWidth,lx=geo.x(i)+12+tw>b.width?geo.x(i)-tw-12:geo.x(i)+12;
+ tip.style.left=Math.max(0,lx)+'px';tip.style.top='10px';
+});
+fig.addEventListener('pointerleave',()=>{tip.style.display='none';const hx=document.getElementById('hx');if(hx)hx.setAttribute('opacity','0');const hd=document.getElementById('hd');if(hd)hd.setAttribute('opacity','0')});
+
+function setRates(){
+ const k=$('rc').value;
+ $('rvl').textContent=TR('BD per ','د.ب لكل ')+SYM[k];
+ if(document.activeElement!==$('rv'))$('rv').value=+(P[k]*MUL[k]).toFixed(5);
+ const src=NWL==='ar'?{GBP:'المصدر: سعر البنك المركزي الأوروبي المرجعي، 7 ديسمبر 2026، مع ربط مصرف البحرين المركزي بالدولار',USD:'المصدر: ربط مصرف البحرين المركزي (0.376 لكل دولار)',INR:'المصدر: سعر البنك المركزي الأوروبي المرجعي، 7 ديسمبر 2026، مع ربط مصرف البحرين المركزي بالدولار'}:{GBP:'Source: ECB reference rate, 7 Dec 2026, with the Central Bank of Bahrain dollar peg',USD:'Source: Central Bank of Bahrain peg (0.376 per USD)',INR:'Source: ECB reference rate, 7 Dec 2026, with the Central Bank of Bahrain dollar peg'};
+ const NM=NWL==='ar'?{GBP:'الجنيه الإسترليني',USD:'الدولار الأمريكي',INR:'الروبية الهندية'}:{GBP:'British pound',USD:'US dollar',INR:'Indian rupee'};
+ const f=x=>CS()+' '+(P[x]*MUL[x]).toLocaleString('en-US',{maximumFractionDigits:4});
+ $('rlist').innerHTML=['USD','GBP','INR'].map(x=>{const own=P[x]!==DEF_P[x];return `<div class="rr" data-k="${x}"><b>${SYM[x]} · ${NM[x]}</b><span class="rv">${f(x)}</span><small class="${own?'own':''}">${own?TR('Your rate (source rate is BD ','سعرك (سعر المصدر د.ب ')+(DEF_P[x]*MUL[x]).toLocaleString('en-US',{maximumFractionDigits:4})+')':src[x]}</small></div>`}).join('');
+ $('rnote').textContent=NWL==='ar'?'الأسعار الافتراضية من ربط مصرف البحرين المركزي للدينار (0.376 دينار لكل دولار أمريكي) وأسعار البنك المركزي الأوروبي المرجعية ليوم 7 ديسمبر 2026. كل التحويلات في الصفحة تستخدم أسعار الدينار اللي فوق.':'Defaults come from the Central Bank of Bahrain dinar peg (0.376 BHD per US dollar) and the European Central Bank euro reference rates for 7 Dec 2026. Every conversion on the page uses the dinar rates above.';
+}
+
+for(const k of F.slice(1)){
+ const el=$(k),r=document.createElement('input');r.type='range';r.className='sl';
+ r.setAttribute('aria-label',(el.labels[0]?.firstChild?.textContent||k).trim());
+ el.parentElement.appendChild(r);SL[k]=r;
+ r.addEventListener('input',()=>{const v=+r.value;el.value=MONEY.includes(k)?grp(v,$('cur').value):v});
+ el.addEventListener('input',()=>{if(MONEY.includes(k))regroup(el);syncSl(k)});
+}
+$('cur').addEventListener('input',()=>{const c=$('cur').value;for(const k of MONEY)$(k).value=grp(num($(k).value),c);ranges()});
+let saved=null;
+let savedP=null;
+try{saved=JSON.parse(localStorage.getItem(KEY)||'null');savedP=saved&&saved.P;for(const o of OLDKEYS){if(!saved)saved=JSON.parse(localStorage.getItem(o)||'null')}}catch(e){}
+if(savedP){for(const x of ['GBP','INR','USD'])if(savedP[x]>0)P[x]=savedP[x]}
+const OC=(C.inputs&&C.inputs.cur)||'INR';
+{const start=C.inputs?{...PRE.india,...C.inputs,cur:OC}:PRE.india;
+ const p0={...(saved&&saved.p?saved.p:start)};
+ if(!(saved&&saved.p)&&(!C.inputs||['pay','cost','start'].every(k=>+start[k]===PRE.india[k])))document.querySelector('#pre [data-p=india]')?.classList.add('on');
+ Object.assign(p0,ADV);if(C.inputs&&C.inputs.yrs)p0.yrs=C.inputs.yrs;if(!(p0.age>0))p0.age=25;
+ if(p0.cur!==OC&&P[p0.cur]&&P[OC]){for(const k of ['pay','cost','start'])p0[k]=Math.round(conv(+p0[k]||0,p0.cur,OC));p0.cur=OC}
+ fill(p0);}
+setRates();
+
+$('frm').addEventListener('input',render);
+$('frm').addEventListener('input',e=>{if(['pay','cost','start','cur'].includes(e.target.id)||e.target.closest('.f')?.querySelector('#pay,#cost,#start'))for(const b of $('pre').querySelectorAll('button'))b.classList.remove('on')});
+$('frm').addEventListener('submit',e=>e.preventDefault());
+$('pre').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.p;if(k){for(const b of $('pre').querySelectorAll('button'))b.classList.toggle('on',b.dataset.p===k);const q=read(),a={};for(const j in ADV)a[j]=q[j];fill({...a,...PRE[k]});render()}});
+$('rc').addEventListener('change',()=>{$('rv').value=+(P[$('rc').value]*MUL[$('rc').value]).toFixed(5);setRates()});
+$('rv').addEventListener('input',()=>{const v=parseFloat($('rv').value),k=$('rc').value;P[k]=v>0?v/MUL[k]:DEF_P[k];setRates();ranges();render()});
+$('rv').addEventListener('blur',setRates);
+$('rreset').addEventListener('click',()=>{P={BHD:1,...DEF_P};$('rv').value=+(P[$('rc').value]*MUL[$('rc').value]).toFixed(4);setRates();ranges();render()});
+window.nwRender=render;window.nwRates=setRates;
+render();
+}
+</script>
+<script>nwApplyLang();document.getElementById('lang').addEventListener('click',()=>{NWL=NWL==='ar'?'en':'ar';try{localStorage.setItem('nwp-lang-f6t',NWL)}catch(e){}nwApplyLang()});</script>
+</body>
+</html>
